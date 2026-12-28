@@ -1,0 +1,34 @@
+name: Gate Runtime Boundary
+
+on:
+  workflow_call:
+    inputs:
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+  push:
+    branches: [master]
+    paths:
+      - "pkgs/050_runtime/tigrbl_runtime/**"
+      - "tools/ci/validate_runtime_boundary.py"
+      - ".github/workflows/gate-runtime-boundary.yml"
+
+jobs:
+  runtime-boundary:
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Validate runtime boundary
+        run: python tools/ci/validate_runtime_boundary.py
+      - name: Run runtime boundary tests
+        run: uv run pytest pkgs/050_runtime/tigrbl_runtime/tests/test_runtime_boundary_contract.py

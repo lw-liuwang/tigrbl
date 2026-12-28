@@ -1,0 +1,80 @@
+{
+  "fairness": {
+    "apples_to_apples_primary_comparison": "fastapi.rest_unary vs tigrbl.rest_unary",
+    "shared_transport": "HTTP REST unary",
+    "shared_method": "POST",
+    "shared_path": "/items",
+    "shared_payload_shape": {
+      "name": "string"
+    },
+    "shared_table_name": "benchmark_item",
+    "shared_server_runner": "httpx.ASGITransport",
+    "shared_database_family": "SQLite",
+    "notes": [
+      "FastAPI has no kernel-plan packing, so KC metrics apply only to Tigrbl.",
+      "Tigrbl JSON-RPC is reported as a supplemental non-FastAPI parity scenario."
+    ]
+  },
+  "candidate": {
+    "fastapi": {
+      "rest_unary": {
+        "ops": 150,
+        "warmup_ops": 20,
+        "total_execution_time_seconds": 1.0342644000193104,
+        "ops_per_second": 145.03061305909728,
+        "endpoint": "/items"
+      },
+      "persisted_row_count": 170
+    },
+    "tigrbl": {
+      "kernel_plan_measurement": {
+        "raw_bytes": 1627,
+        "compressed_bytes": 724,
+        "segment_count": 38,
+        "step_count": 60,
+        "phase_tree_node_count": 154,
+        "proto_count": 6,
+        "selector_count": 20,
+        "op_count": 11,
+        "route_row_count": 6,
+        "route_col_count": 20,
+        "route_slot_count": 120,
+        "exact_route_count": 7,
+        "fusible_sync_segment_count": 0,
+        "hot_op_count": 11,
+        "compact_step_count": 60,
+        "compact_segment_count": 11,
+        "compact_program_segment_ref_count": 11,
+        "compact_route_entry_count": 27,
+        "shared_error_profile_count": 2,
+        "externalized_prelude_step_count": 1,
+        "max_index_width_bits": 16
+      },
+      "rest_unary": {
+        "ops": 150,
+        "warmup_ops": 20,
+        "total_execution_time_seconds": 0.20717009995132685,
+        "ops_per_second": 724.0427071051346,
+        "endpoint": "/items"
+      },
+      "jsonrpc_unary": {
+        "ops": 150,
+        "warmup_ops": 20,
+        "total_execution_time_seconds": 0.20635269995545968,
+        "ops_per_second": 726.9107699214832,
+        "endpoint": "/rpc",
+        "method": "BenchmarkItem.create"
+      },
+      "persisted_row_count": 340
+    },
+    "comparisons": {
+      "rest_unary": {
+        "fastapi_ops_per_second": 145.03061305909728,
+        "tigrbl_ops_per_second": 724.0427071051346,
+        "delta_ops_per_second": 579.0120940460373,
+        "throughput_ratio_tigrbl_over_fastapi": 4.9923439736829955,
+        "compressed_bytes_per_tigrbl_op": 4.826666666666667
+      }
+    }
+  }
+}

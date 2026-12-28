@@ -1,0 +1,21 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:2043"
+number: 2043
+slug: "schema-migration-runtime-surface"
+title: "Schema migration runtime surface"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Schema migrations own versioned database changes, dependency planning, upgrade, downgrade, and failed-execution recovery. They preserve a persistent ledger and are distinct from bootstrap-only helpers such as initialize(), ensure_schemas(), bootstrap_dbschema(), and register_sqlite_attach()."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  Schema migrations own versioned database changes, dependency planning, upgrade, downgrade, and failed-execution recovery. They preserve a persistent ledger and are distinct from bootstrap-only helpers such as initialize(), ensure_schemas(), bootstrap_dbschema(), and register_sqlite_attach().
+  
+  Application startup may opt into the same migration executor exposed by the CLI and gates readiness on successful execution. A provider locks execution before planning and retains the lock until its atomic commit or rollback. See spc:2212 for the engine capability contract and spc:2213 for the shared executor. Online backfill and API cutover follow spc:2214. Traffic rollback uses an application that supports the active compatibility generation.
+spec_kind: "local-policy"
+adr_ids: []

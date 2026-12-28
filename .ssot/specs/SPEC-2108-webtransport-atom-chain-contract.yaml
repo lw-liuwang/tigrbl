@@ -1,0 +1,82 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:2108"
+number: 2108
+slug: "webtransport-atom-chain-contract"
+title: "WebTransport Atom Chain Contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define WebTransport session, stream, datagram, and app-framed atom chains."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-05-27T17:42:20Z"
+    note: "Updated WebTransport atom chains with native lane classification."
+    status: "draft"
+  -
+    at: "2026-06-26T06:52:09Z"
+    note: "Updated for WebTransport control-plane sys atoms and wire-effect planning."
+    status: "draft"
+references: []
+body: |-
+  ## Intent
+  
+  Define WebTransport session, stream, datagram, and app-framed atom chains.
+  
+  ## Contract
+  
+  WebTransport chains declare session open/accept/ready, bidirectional stream receive/send, client-to-server unidirectional stream receive, server-to-client unidirectional stream send, datagram receive/send, app-framed payload decode/encode paths, disconnect behavior, subevent ordering, and transport completion.
+  
+  WebTransport is modeled as one session with native lanes for bidirectional streams, client-to-server unidirectional streams, server-to-client unidirectional streams, and datagrams.
+  
+  Bidirectional stream lanes classify as `family=stream` and `exchange=duplex`.
+  
+  Client-to-server unidirectional stream lanes classify as `family=stream` and `exchange=client_stream`.
+  
+  Server-to-client unidirectional stream lanes classify as `family=stream` and `exchange=server_stream`.
+  
+  Datagram lanes classify as `family=datagram`; where both peers may send datagrams under a session, the exchange is `duplex`.
+  
+  App-framed message decode/encode is inner payload framing within stream or datagram lanes. `message` is not a peer native WebTransport transport lane.
+  
+  System atom handlers for `open_bidi_stream`, `open_unidi_stream`, `close_stream`, and `close_session` project semantic WebTransport control commands into wire-effect planning. They must preserve the distinction between command emission and delegated runtime stream or session allocation.
+  
+  ## Outer session loop
+
+  For one inbound ASGI WebTransport session, the kernel MUST enter and direct one selected session plan after the raw ASGI handoff in SPEC-1148. The kernel plan owns session admission, event selection, dispatch, continuation, and terminal transitions. Transport atoms receive and project carrier events, encode and emit results, perform close effects, and run the cleanup effects chosen by the plan. Concrete supplies bindings, handlers, hooks, and configured services.
+
+  The plan MUST preserve session and lane identities across interleaved events. Operation completion emits its result and leaves lane lifetime to the plan. A terminal stream event releases state attached to that stream. Other streams and datagrams remain eligible until the session transitions to terminal. Session termination follows SPEC-1153. The inner control-stream record loop follows SPEC-2207.
+
+  Verify one kernel session-plan entry per inbound ASGI scope and independent dispatch across interleaved stream and datagram events. Verify that closing one stream leaves other lanes usable and that a terminal session prevents further admission. Use SPEC-2159 for the Tigrcorn mixed-lane proof.
+
+  ## Multiplexing Proof Boundary
+  
+  Native WebTransport multiplexing is proven only when one WebTransport session preserves independent lane identity across mixed traffic. Required evidence includes:
+  
+  - a single `scope[type] == webtransport` and single `session_id`;
+  - at least two bidirectional stream ids;
+  - at least one client-to-server unidirectional stream id;
+  - at least one server-to-client unidirectional stream id;
+  - at least two datagram ids;
+  - interleaved stream and datagram send/receive events;
+  - no native `webtransport.message.*` event path;
+  - close behavior that prevents new stream or datagram traffic after session termination.
+  
+  Policy-only lane matrices and single-lane bridge tests do not satisfy this multiplexing proof boundary.
+  
+  ## Traceability
+  
+  ADRs: adr:1091, adr:1092, adr:1094, adr:1096, adr:1100, adr:1132, adr:1198.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1091"
+  - "adr:1092"
+  - "adr:1094"
+  - "adr:1096"
+  - "adr:1132"
+  - "adr:1198"
+  - "adr:1202"
+  - "adr:1139"

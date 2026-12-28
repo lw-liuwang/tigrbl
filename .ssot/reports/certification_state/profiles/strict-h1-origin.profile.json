@@ -1,0 +1,1 @@
+{"claimable":false,"early_data_policy":"reject","origin_static_policy":"strict","profile":"strict-h1-origin","proxy_contract":"strict","qlog_export":"experimental-only","quic_metrics":["connections","handshake"],"transport":"http/1.1-origin"}

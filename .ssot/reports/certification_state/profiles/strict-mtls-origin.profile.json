@@ -1,0 +1,1 @@
+{"claimable":false,"early_data_policy":"reject","ocsp_policy":"strict","origin_static_policy":"strict","profile":"strict-mtls-origin","proxy_contract":"strict","qlog_export":"experimental-only","revocation_policy":"strict","transport":"mtls-origin"}

@@ -1,0 +1,21 @@
+schema_version: "0.7.0"
+kind: "adr"
+id: "adr:1116"
+number: 1116
+slug: "table-profile-operation-selection-is-semantic-policy"
+title: "Table Profile Operation Selection Is Semantic Policy"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Table profile operation selection defines semantic operation membership only. It must not imply concrete transport bindings, documentation exposure, or runtime mounting."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  Table profile operation selection defines semantic operation membership only. It must not imply concrete transport bindings, documentation exposure, or runtime mounting.
+
+  Operation membership is represented by TableProfileSpec.ops. That field is complete table-level op policy and is projected through TableSpec.collect for compiler/runtime consumption.
+
+  Protocol-family variants for CRUD, OLTP, and OLAP profiles select the same semantic operation sets for the same workload family. REST-only, HTTP JSON-RPC-only, and REST+JSON-RPC variants differ in binding lowering, not in semantic op membership.

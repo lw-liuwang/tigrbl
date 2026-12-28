@@ -1,0 +1,53 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:1141"
+number: 1141
+slug: "callback-webhook-concrete-lowering-contract"
+title: "Callback and webhook concrete lowering contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Callback and webhook concrete lowering contract"
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-06-17T15:42:41Z"
+    note: "Created to govern callback and webhook concrete aliasing, lowering, and runtime exclusion."
+    status: "draft"
+  -
+    at: "2026-06-17T15:45:21Z"
+    note: "Normalize callback webhook lowering spec body whitespace before commit."
+    status: "draft"
+  -
+    at: "2026-06-17T16:39:59Z"
+    note: "Normalize webhook concrete naming to Webhook and remove Inbound public symbol guidance."
+    status: "draft"
+  -
+    at: "2026-06-17T17:06:33Z"
+    note: "Clarify Webhook excludes built-in signature idempotency and acknowledgement helpers."
+    status: "draft"
+references: []
+body: |-
+  ## Contract
+
+  1. WebhookSpec and CallbackSpec are public authoring inputs under ADR-1210 once accepted. Concrete Webhook, DefineWebhook, and webhook_ctx normalize to WebhookSpec. Concrete Callback, DefineCallback, and callback_ctx normalize to CallbackSpec. Preserve the existing webhook decorator as a compatible authoring form.
+  2. Concrete lowering converts WebhookSpec to PathSpec and a custom OpSpec with an HTTP POST binding. Register the result through the same REST operation path used by other mounted operations. Security dependencies, handler, response contract, and acknowledgement use that operation's normal lifecycle.
+  3. Concrete lowering converts CallbackSpec to hooks scoped to an existing operation. Kernel compiles the declared timing and any runtime-owned completion gating. Atoms enforce phase and transaction legality. Runtime executes the plan and concrete remains the authoring owner.
+  4. For strict after-emission delivery, use kernel completion metadata and the runtime completion fence together with the lowered hooks. POST_EMIT remains runtime-owned. Callback delivery must not introduce a second operation identity for the source request or a new public phase.
+  5. The single built-in durable table, retry transitions and tracing are governed by SPEC-2210 and SPEC-2211.
+
+  ## Required verification
+
+  - Public specs round-trip through the supported schema and serialization surfaces.
+  - Direct spec, concrete factory and context decorator converge on equivalent mounted REST operations or equivalent source-op hook plans.
+  - A mounted webhook acknowledges an actual signed POST; a mounted sender reaches a receiver and records the configured attempt outcome.
+  - Runtime boundary coverage proves authoring remains in concrete and POST_EMIT remains runtime-owned.
+  - Surface matrix rows distinguish inbound webhook authoring from outbound callback authoring.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1002"
+  - "adr:1183"
+  - "adr:1184"
+  - "adr:1210"

@@ -1,0 +1,98 @@
+name: Post-promotion handoff
+
+on:
+  workflow_call:
+    inputs:
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+  push:
+    paths-ignore:
+      - README.md
+      - 'docs/**/*.md'
+      - 'pkgs/**/*.md'
+      - 'assets/**.png'
+      - 'assets/**.jpg'
+      - 'assets/**.jpeg'
+      - 'assets/**.webp'
+      - 'assets/**.gif'
+      - 'assets/**.svg'
+      - 'docs/assets/**.png'
+      - 'docs/assets/**.jpg'
+      - 'docs/assets/**.jpeg'
+      - 'docs/assets/**.webp'
+      - 'docs/assets/**.gif'
+      - 'docs/assets/**.svg'
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: post-promotion-handoff-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  post-promotion-handoff:
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: ./.github/actions/setup-ci
+
+      - name: Validate Post-promotion handoff
+        id: validate-post-promotion-handoff
+        continue-on-error: true
+        run: uv run --no-sync python tools/ci/validate_post_promotion_handoff.py
+
+      - name: Auto-fix post-promotion handoff drift
+        if: ${{ steps.validate-post-promotion-handoff.outcome == 'failure' }}
+        run: uv run --no-sync python tools/ci/fix_post_promotion_handoff.py
+
+      - name: Revalidate Post-promotion handoff
+        if: ${{ steps.validate-post-promotion-handoff.outcome == 'failure' }}
+        id: revalidate-post-promotion-handoff
+        continue-on-error: true
+        run: uv run --no-sync python tools/ci/validate_post_promotion_handoff.py
+
+      - name: Fail when handoff validation stays broken
+        if: ${{ steps.validate-post-promotion-handoff.outcome == 'failure' && steps.revalidate-post-promotion-handoff.outcome == 'failure' }}
+        run: |
+          echo "Post-promotion handoff validation failed and auto-fix did not recover."
+          exit 1
+
+      - name: Run Post-promotion handoff validator tests
+        if: >-
+          ${{ steps.validate-post-promotion-handoff.outcome == 'success' ||
+              steps.revalidate-post-promotion-handoff.outcome == 'success' }}
+        run: |
+          mkdir -p .tmp .uv-cache .uv-pytest-tigrbl-tests
+          export UV_CACHE_DIR="${GITHUB_WORKSPACE}/.uv-cache"
+          export TMPDIR="${GITHUB_WORKSPACE}/.tmp"
+          export TEMP="${GITHUB_WORKSPACE}/.tmp"
+          export TMP="${GITHUB_WORKSPACE}/.tmp"
+          uv run --no-sync python -m pytest -q tools/ci/tests/test_post_promotion_handoff.py -p no:cacheprovider --basetemp .uv-pytest-tigrbl-tests
+
+      # Policy governance covers PRs and shares master pushes with branch coverage.
+      - name: Run tigrbl_tests gate
+        if: >-
+          ${{ github.event_name != 'pull_request' &&
+              !(github.event_name == 'push' && github.ref == 'refs/heads/master') &&
+              (steps.validate-post-promotion-handoff.outcome == 'success' ||
+              steps.revalidate-post-promotion-handoff.outcome == 'success') }}
+        run: |
+          mkdir -p .tmp .uv-cache .uv-pytest-tigrbl-tests
+          export UV_CACHE_DIR="${GITHUB_WORKSPACE}/.uv-cache"
+          export TMPDIR="${GITHUB_WORKSPACE}/.tmp"
+          export TEMP="${GITHUB_WORKSPACE}/.tmp"
+          export TMP="${GITHUB_WORKSPACE}/.tmp"
+          uv pip install --no-deps -e pkgs/080_facade/tigrbl -e pkgs/050_runtime/tigrbl_runtime
+          uv run --no-sync python -m pytest -q pkgs/210_tests/tigrbl_tests/tests -p no:cacheprovider --basetemp .uv-pytest-tigrbl-tests

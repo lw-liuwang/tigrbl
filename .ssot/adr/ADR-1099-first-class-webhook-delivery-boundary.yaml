@@ -1,0 +1,42 @@
+schema_version: "0.8.0"
+kind: "adr"
+id: "adr:1099"
+number: 1099
+slug: "first-class-webhook-delivery-boundary"
+title: "First-class webhook delivery boundary"
+status: "superseded"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "The target runtime needs outbound event delivery without conflating it with in-process hooks or continuation callbacks."
+supersedes: []
+superseded_by:
+  - "adr:1183"
+status_notes:
+  -
+    status: "superseded"
+    note: "Webhook taxonomy corrected: first-class webhook now means inbound HTTP event ingress; outbound delivery is callback delivery."
+    at: "2026-06-17T10:17:00Z"
+references: []
+body: |-
+  ## Decision
+  
+  1. Webhooks are first-class outbound delivery surfaces, separate from hooks and callbacks.
+  2. Webhook delivery is not a userland HTTP side effect hidden inside handlers.
+  3. Webhook events, payload framing, signing/auth, retry, timeout, idempotency, dead-letter, and delivery status require explicit contracts.
+  4. Webhook delivery ordering relative to transactions, egress, callbacks, and POST_EMIT must be explicit.
+  5. Webhook delivery must be observable and testable as a governed runtime surface.
+  
+  ## Context
+  
+  The target runtime needs outbound event delivery without conflating it with in-process hooks or continuation callbacks.
+  
+  ## Consequences
+  
+  - Webhooks receive their own BindingSpec or equivalent delivery specification.
+  - Delivery success, failure, and retry become certifiable behavior.
+  - Hidden handler-owned outbound delivery is non-conforming for first-class webhook claims.
+  
+  ## Related
+  
+  ADR-1006, ADR-1010, ADR-1016, ADR-1020, ADR-1068, ADR-1091, ADR-1098.

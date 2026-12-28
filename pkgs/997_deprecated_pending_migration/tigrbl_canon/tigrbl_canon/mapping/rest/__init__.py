@@ -1,0 +1,11 @@
+from tigrbl_canon import _warn_deprecated_import
+
+_warn_deprecated_import(__name__)
+
+import logging
+from .attach import build_router_and_attach
+
+logger = logging.getLogger("uvicorn")
+logger.debug("Loaded module v3/mapping/rest/__init__")
+
+__all__ = ["build_router_and_attach"]

@@ -1,0 +1,53 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:2074"
+number: 2074
+slug: "pre-tx-dependency-execution-contract"
+title: "Pre-TX dependency execution contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "This contract specifies the execution order and transaction boundary for operation security dependencies and ordinary dependencies."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-04-21T08:43:27Z"
+    note: "Updated from legacy package edge test inventory to include direct pre-TX dependency edge-row verification and feature candidates."
+    status: "draft"
+references: []
+body: |-
+  ## Purpose
+  
+  This contract specifies the execution order and transaction boundary for operation security dependencies and ordinary dependencies.
+  
+  ## Contract
+  
+  1. The operation executes `SECURITY → DEPENDENCIES → PRE_TX_BEGIN → START_TX`.
+  2. Security dependencies execute in `SECURITY` and ordinary dependencies execute in `DEPENDENCIES`. A protected operation requires an explicit allow before ordinary dependencies, hooks, or transaction start.
+  3. Dependency failure must fail closed before handler execution, persistence work, transaction start, commit, or post-commit side effects.
+  4. REST and JSON-RPC transports that execute the semantic operation must preserve the same dependency ordering and transaction boundary.
+  5. Dependency placement must be operation-level behavior, not transport-local behavior.
+  6. Diagnostics may report dependency placement, but diagnostics output must not be treated as a substitute for actual execution ordering.
+  7. Signature-injected route dependencies use the handler-scoped lifetime in SPEC-1155. A dependency runs as a pre-transaction gate when explicitly declared in the operation's `secdeps` or `deps`.
+  
+  ## Related Decisions
+  
+  - ADR-1011 governs security dependency and dependency ordering.
+  - ADR-1012 governs transaction guardrails.
+  - ADR-1078 narrows the pre-TX dependency execution boundary.
+  
+  ## Verification
+  
+  - Tests should prove security dependencies run before ordinary dependencies.
+  - Tests should prove failures occur before `START_TX`.
+  - Tests should verify REST and JSON-RPC behavior separately when both transports execute the semantic operation.
+  - `pkgs/210_tests/tigrbl_tests/tests/test_secdeps_execute_in_pre_tx.py` is the legacy package edge-row verification for the direct kernel/runtime boundary.
+  
+  ## Traceability
+  
+  - Candidate features: `feat:pre-tx-dependency-execution-001`, `feat:pre-tx-security-dependency-execution-001`
+spec_kind: "local-policy"
+adr_ids:
+  - "adr:1078"

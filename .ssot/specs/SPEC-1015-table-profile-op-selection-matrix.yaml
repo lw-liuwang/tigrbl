@@ -1,0 +1,28 @@
+schema_version: "0.7.0"
+kind: "spec"
+id: "spc:1015"
+number: 1015
+slug: "table-profile-op-selection-matrix"
+title: "Table Profile Operation Selection Matrix"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define the complete operation set selected by each abstract and concrete table profile, including CRUD, bulk, OLTP, OLAP, realtime, stream, SSE, WebSocket, and WebTransport profiles."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  Define the complete operation set selected by each abstract and concrete table profile, including CRUD, bulk, OLTP, OLAP, realtime, stream, SSE, WebSocket, and WebTransport profiles.
+
+  The selected operations are represented by TableProfileSpec.ops. A profile with one op has exactly one op.
+
+  RestJsonRpcTable selects create, read, update, replace, delete, list, and clear. REST, JSON-RPC, and dual OLTP profile classes select create, read, update, replace, merge, delete, list, count, and exists. REST, JSON-RPC, and dual OLAP profile classes select read, list, count, exists, aggregate, and group_by.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1085"
+  - "adr:1086"
+  - "adr:1102"
+  - "adr:1116"
+  - "adr:1121"

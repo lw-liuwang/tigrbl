@@ -1,0 +1,126 @@
+{
+  "fairness": {
+    "surface": "streaming",
+    "shared_runner": "httpx.ASGITransport",
+    "shared_database_family": "SQLite",
+    "transport_only_endpoint": "/stream/fixed",
+    "db_backed_endpoint": "/stream/items"
+  },
+  "candidate": {
+    "tigrbl": {
+      "kernel_plan_measurement": {
+        "raw_bytes": 858,
+        "compressed_bytes": 374,
+        "segment_count": 25,
+        "step_count": 36,
+        "phase_tree_node_count": 14,
+        "proto_count": 6,
+        "selector_count": 1,
+        "op_count": 1,
+        "exact_route_count": 1,
+        "hot_op_count": 1,
+        "compact_step_count": 36,
+        "compact_segment_count": 2,
+        "compact_program_segment_ref_count": 1,
+        "compact_route_entry_count": 2,
+        "shared_error_profile_count": 1,
+        "externalized_prelude_step_count": 1,
+        "max_index_width_bits": 16
+      }
+    },
+    "benchmarks": {
+      "transport_only": {
+        "25": {
+          "tigrbl": {
+            "scenario": "tigrbl-stream-transport-25",
+            "endpoint": "/stream/fixed",
+            "ops": 25,
+            "warmup_ops": 5,
+            "ops_per_second": 1249.2629353639584,
+            "total_execution_time_seconds": 0.02001179999206215,
+            "bytes_per_response": 240,
+            "shared_runner": "httpx.ASGITransport"
+          },
+          "fastapi": {
+            "scenario": "fastapi-stream-transport-25",
+            "endpoint": "/stream/fixed",
+            "ops": 25,
+            "warmup_ops": 5,
+            "ops_per_second": 548.1831020040463,
+            "total_execution_time_seconds": 0.04560519999358803,
+            "bytes_per_response": 240,
+            "shared_runner": "httpx.ASGITransport"
+          }
+        },
+        "250": {
+          "tigrbl": {
+            "scenario": "tigrbl-stream-transport-250",
+            "endpoint": "/stream/fixed",
+            "ops": 250,
+            "warmup_ops": 5,
+            "ops_per_second": 1281.212252350823,
+            "total_execution_time_seconds": 0.1951276999898255,
+            "bytes_per_response": 240,
+            "shared_runner": "httpx.ASGITransport"
+          },
+          "fastapi": {
+            "scenario": "fastapi-stream-transport-250",
+            "endpoint": "/stream/fixed",
+            "ops": 250,
+            "warmup_ops": 5,
+            "ops_per_second": 561.0226590652651,
+            "total_execution_time_seconds": 0.4456147999735549,
+            "bytes_per_response": 240,
+            "shared_runner": "httpx.ASGITransport"
+          }
+        }
+      },
+      "db_backed": {
+        "25": {
+          "tigrbl": {
+            "scenario": "tigrbl-stream-db-25",
+            "endpoint": "/stream/items",
+            "ops": 25,
+            "warmup_ops": 5,
+            "ops_per_second": 778.7555478981272,
+            "total_execution_time_seconds": 0.03210250003030524,
+            "bytes_per_response": 797,
+            "shared_runner": "httpx.ASGITransport"
+          },
+          "fastapi": {
+            "scenario": "fastapi-stream-db-25",
+            "endpoint": "/stream/items",
+            "ops": 25,
+            "warmup_ops": 5,
+            "ops_per_second": 219.54783683118964,
+            "total_execution_time_seconds": 0.11387040000408888,
+            "bytes_per_response": 797,
+            "shared_runner": "httpx.ASGITransport"
+          }
+        },
+        "250": {
+          "tigrbl": {
+            "scenario": "tigrbl-stream-db-250",
+            "endpoint": "/stream/items",
+            "ops": 250,
+            "warmup_ops": 5,
+            "ops_per_second": 803.7466167127972,
+            "total_execution_time_seconds": 0.3110432999674231,
+            "bytes_per_response": 797,
+            "shared_runner": "httpx.ASGITransport"
+          },
+          "fastapi": {
+            "scenario": "fastapi-stream-db-250",
+            "endpoint": "/stream/items",
+            "ops": 250,
+            "warmup_ops": 5,
+            "ops_per_second": 215.27876447579925,
+            "total_execution_time_seconds": 1.1612849999801256,
+            "bytes_per_response": 797,
+            "shared_runner": "httpx.ASGITransport"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+name: Policy Governance
+
+on:
+  workflow_call:
+    inputs:
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+  push:
+    paths-ignore:
+      - README.md
+      - 'docs/**/*.md'
+      - 'pkgs/**/*.md'
+      - 'assets/**.png'
+      - 'assets/**.jpg'
+      - 'assets/**.jpeg'
+      - 'assets/**.webp'
+      - 'assets/**.gif'
+      - 'assets/**.svg'
+      - 'docs/assets/**.png'
+      - 'docs/assets/**.jpg'
+      - 'docs/assets/**.jpeg'
+      - 'docs/assets/**.webp'
+      - 'docs/assets/**.gif'
+      - 'docs/assets/**.svg'
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: policy-governance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-policy:
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.12"]' || '["3.11","3.12","3.13","3.14","3.15"]') }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-ci
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Resolve Gate A diff range
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          RANGE=""
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            BASE_COMMIT="$(git merge-base HEAD "$PR_BASE_SHA")"
+            RANGE="${BASE_COMMIT}..HEAD"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            RANGE="HEAD~1..HEAD"
+          fi
+          echo "GATE_A_DIFF_RANGE=${RANGE}" >> "$GITHUB_ENV"
+
+      - name: Validate policy governance
+        id: validate-policy-governance
+        continue-on-error: true
+        run: uv run --no-sync python tools/ci/fix_policy_governance.py --mode check
+
+      - name: Auto-fix policy governance drift
+        if: ${{ steps.validate-policy-governance.outcome == 'failure' }}
+        run: uv run --no-sync python tools/ci/fix_policy_governance.py --mode fix
+
+      - name: Revalidate policy governance
+        if: ${{ steps.validate-policy-governance.outcome == 'failure' }}
+        id: revalidate-policy-governance
+        continue-on-error: true
+        run: uv run --no-sync python tools/ci/fix_policy_governance.py --mode check
+
+      - name: Fail when policy governance validation stays broken
+        if: >-
+          ${{ steps.validate-policy-governance.outcome == 'failure' &&
+              steps.revalidate-policy-governance.outcome == 'failure' }}
+        run: |
+          echo "Policy governance validation failed and auto-fix did not recover."
+          exit 1
+
+      - name: Run governance and evidence pytest coverage
+        if: >-
+          ${{ steps.validate-policy-governance.outcome == 'success' ||
+              steps.revalidate-policy-governance.outcome == 'success' }}
+        run: |
+          mkdir -p .tmp .uv-cache .uv-pytest-tigrbl-tests
+          export UV_CACHE_DIR="${GITHUB_WORKSPACE}/.uv-cache"
+          export TMPDIR="${GITHUB_WORKSPACE}/.tmp"
+          export TEMP="${GITHUB_WORKSPACE}/.tmp"
+          export TMP="${GITHUB_WORKSPACE}/.tmp"
+          uv run --no-sync python -m pytest -q tools/ci/tests/test_governance_validators.py tools/ci/tests/test_doc_pointers.py tools/ci/tests/test_path_length_policy.py tools/ci/tests/test_http_auth_challenges.py tools/ci/tests/test_evidence_registry.py tools/ci/tests/test_certification_tree.py tools/ci/tests/test_ssot_authority_model.py tools/ci/tests/test_declared_surface.py tools/ci/tests/test_tigrcorn_operator_surface.py tools/ci/tests/test_tigrcorn_hardening.py tools/ci/tests/test_claim_lifecycle.py tools/ci/tests/test_gate_b_surface_closure.py tools/ci/tests/test_gate_c_conformance_security.py tools/ci/tests/test_gate_d_reproducibility.py tools/ci/tests/test_gate_e_promotion.py tools/ci/tests/test_post_promotion_handoff.py -p no:cacheprovider --basetemp .uv-pytest-tigrbl-tests
+
+      # Branch coverage already runs the standard suite on master pushes.
+      - name: Run tigrbl_tests gate
+        if: >-
+          ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/master') &&
+              (steps.validate-policy-governance.outcome == 'success' ||
+              steps.revalidate-policy-governance.outcome == 'success') }}
+        run: |
+          mkdir -p .tmp .uv-cache .uv-pytest-tigrbl-tests
+          export UV_CACHE_DIR="${GITHUB_WORKSPACE}/.uv-cache"
+          export TMPDIR="${GITHUB_WORKSPACE}/.tmp"
+          export TEMP="${GITHUB_WORKSPACE}/.tmp"
+          export TMP="${GITHUB_WORKSPACE}/.tmp"
+          uv pip install --no-deps -e pkgs/080_facade/tigrbl -e pkgs/050_runtime/tigrbl_runtime
+          uv run --no-sync python -m pytest -q pkgs/210_tests/tigrbl_tests/tests -p no:cacheprovider --basetemp .uv-pytest-tigrbl-tests

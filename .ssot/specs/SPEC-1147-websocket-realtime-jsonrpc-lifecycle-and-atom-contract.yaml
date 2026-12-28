@@ -1,0 +1,156 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:1147"
+number: 1147
+slug: "websocket-realtime-jsonrpc-lifecycle-and-atom-contract"
+title: "WebSocket Realtime JSON-RPC Lifecycle and Atom Contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define the normative WebSocket realtime lifecycle, JSON-RPC dispatch, atom catalog, subscribe acknowledgement, and explicit publish fanout contract."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  ## Intent
+  
+  Define the normative WebSocket realtime lifecycle, JSON-RPC dispatch, atom catalog, subscribe acknowledgement, and explicit publish fanout contract.
+  
+  ## Contract
+  
+  ### Session Lifecycle
+  
+  WebSocket realtime execution MUST compile an outer session lifecycle around per-message operation lifecycles:
+  
+  ```text
+  SESSION_OPEN
+  POST_SESSION_OPEN
+  MESSAGE_RECEIVE
+  INGRESS_PARSE
+  INGRESS_DISPATCH
+  SECURITY
+  DEPENDENCIES
+  PRE_TX_BEGIN
+  START_TX
+  PRE_HANDLER
+  HANDLER
+  POST_HANDLER
+  PRE_COMMIT
+  TX_COMMIT
+  POST_COMMIT
+  EGRESS_SHAPE
+  EGRESS_FINALIZE
+  POST_RESPONSE
+  PRE_SESSION_CLOSE
+  SESSION_CLOSE
+  POST_SESSION_CLOSE
+  ```
+  
+  `SESSION_OPEN`, `SESSION_CLOSE`, and `MESSAGE_RECEIVE` are structural transport phases. `POST_SESSION_OPEN`, `PRE_SESSION_CLOSE`, and `POST_SESSION_CLOSE` are hookable session lifecycle phases.
+  
+  ### Framing
+  
+  `framing.decode` and `framing.encode` MUST be first-class atoms. They MUST call the selected codec from the codec registry for the binding/framing context, including `jsonrpc` and `websocket.jsonrpc` where applicable.
+  
+  ### JSON-RPC Dispatch
+  
+  `WsBindingSpec` and `WebSocketBindingSpec` MUST NOT carry WebSocket-specific JSON-RPC method identity. JSON-RPC method identity MUST be derived from executable `OpSpec` identity.
+  
+  Every op executable over a WebSocket bidirectional session MUST have a WebSocket binding whose `path` is the socket connect path.
+  
+  For JSON-RPC-framed WebSocket bindings, the kernel MUST compile a derived endpoint/method dispatch index:
+  
+  ```python
+  proto_indices["ws.jsonrpc"]["endpoints"][path][op_method] = op_program
+  ```
+  
+  The kernel MUST also preserve the structural WebSocket session route:
+  
+  ```python
+  proto_indices["ws"]["exact"][path] = session_program
+  ```
+  
+  The compiler MUST reject duplicate `(path, op_method)` WebSocket JSON-RPC registrations.
+  
+  ### Atom Catalog
+  
+  The core WebSocket realtime atom catalog MUST include:
+  
+  ```text
+  transport.accept
+  transport.receive
+  transport.emit
+  transport.close
+  framing.decode
+  framing.encode
+  dispatch.binding.match
+  dispatch.binding.parse
+  subscription.register
+  subscription.unregister
+  publish.prepare
+  publish.enqueue
+  publish.fanout
+  ```
+  
+  ### Subscribe
+  
+  `subscribe` MUST be a finite request/response operation. It MUST register session-scoped interest and return a JSON-RPC acknowledgement. It MUST NOT own or block the WebSocket receive loop.
+  
+  Subscription registration SHOULD run in `POST_COMMIT` for consistent post-commit visibility. Subscription cleanup MUST run through `subscription.unregister` in `PRE_SESSION_CLOSE`.
+  
+  ### Publish Fanout
+  
+  Publish fanout MUST be explicit. `create`, `send`, and other OLTP operations MUST NOT publish automatically unless they declare a publish effect or hook.
+  
+  Publish lifecycle placement is:
+  
+  ```text
+  HANDLER         -> publish op validates/builds the publish intent
+  POST_COMMIT     -> publish.prepare / publish.enqueue
+  EGRESS_FINALIZE -> publish.fanout + framing.encode + transport.emit
+  POST_RESPONSE   -> cleanup/metrics
+  ```
+  
+  ### Runtime Boundary
+  
+  For a framework-managed realtime binding, the kernel MUST enter and direct the selected WebSocket session plan after the raw ASGI handoff in SPEC-1148. The plan owns accept and close ordering, the receive and dispatch loop, reply routing, and cleanup policy. Transport and framing atoms perform those effects. Concrete provides registered bindings, handlers, hooks, and configured services. Session termination and attachment cleanup follow SPEC-1153.
+
+  An OpSpec with an explicit WsBindingSpec and a WebSocketSession handler MUST invoke its authored handler through the selected plan. The handler retains access to accept, receive, send, and close through the socket API. An authored handler controls its application-level conversation. Framework-managed JSON-RPC dispatch belongs to the framework-managed binding.
+
+  Verification MUST enter through public ASGI ingress and cover both binding modes. Verify that a managed session accepts once, dispatches each complete message through the canonical operation index, and preserves reply identity and disconnect behavior. Verify that an authored handler can accept, receive, send, and close through the existing socket API.
+  
+  ## Traceability
+  
+  ADRs: adr:1199
+  
+  Governed features:
+  
+  - `feat:websocket-realtime-session-lifecycle`
+  - `feat:websocket-jsonrpc-op-dispatch-index`
+  - `feat:websocket-realtime-atom-catalog`
+  - `feat:websocket-publish-subscribe-fanout`
+  - `feat:websocket-jsonrpc-framing-codec-atoms`
+  - `feat:websocket-oltp-publish-effects`
+  
+  ## Draft correlation and invocation extension
+  
+  Under SPEC-2208, WebSocket session establishment resolves requester session_id and identifies the socket with transport_session_id. At the logical request boundary establish correlation_id. A binding with multiple messages per logical request carries that correlation across its messages. After decoding each complete message assign invocation_id. A supported JSON-RPC batch shares one document invocation ID, with rpc_item_index for each item and rpc_id when supplied by the caller.
+  
+  Capture these fields in the originating dispatch or scheduler admission context. Asynchronous execution, acknowledgement, and fan-out preserve origin attribution even after later socket messages arrive. Receiving transport session identity remains separately attributable. Verify interleaved messages and fan-out to multiple recipients.
+  
+  ## Draft transport identity and subscription extension
+  
+  Use draft SPEC-2209 for subscription acknowledgements and fan-out attribution. Compile the binding's selected acknowledgement version, retain JSON-RPC reply matching semantics, and preserve opening invocation and receiving transport identity through asynchronous delivery. Socket close cleans up only attachments currently owned by that carrier.
+  
+  ### Reply ownership and operation fallback
+  
+  The kernel WebSocket JSON-RPC binding MUST consume the authoritative invocation outcome defined in SPEC-2169 and own its projection into a JSON-RPC result or error. Framing atoms and their codecs own wire encoding and decoding. The kernel directs compiled execution and consumes the invocation outcome.
+  
+  Handling or framing a reply MUST NOT invoke CRUD a second time. This applies to an ordinary result, a result already encoded by an atom, and an authoritative failure or rejection. The request ID and existing error mapping MUST carry through. Verification MUST exercise the mounted WebSocket call and assert both the reply and one delete invocation, plus a kernel check that completed success and failure outcomes produce the corresponding replies without redispatch.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1199"
+  - "adr:1207"
+  - "adr:1139"

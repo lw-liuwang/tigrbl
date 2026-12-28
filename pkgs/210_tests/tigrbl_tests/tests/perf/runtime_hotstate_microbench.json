@@ -1,0 +1,58 @@
+{
+  "iterations": 2000000,
+  "samples": 7,
+  "results": [
+    {
+      "title": "runtime_hotstate.concrete_hotctx_dict_none_field",
+      "iterations": 2000000,
+      "samples": 7,
+      "mean_seconds": 0.2242323000183595,
+      "ops_per_second": 8919321.613506375,
+      "mean_ns_per_op": 112.11615000917976,
+      "sample_seconds": [
+        0.23908090009354055,
+        0.21788819995708764,
+        0.2046892000362277,
+        0.22294570016674697,
+        0.22168299998156726,
+        0.21129849995486438,
+        0.25204059993848205
+      ]
+    },
+    {
+      "title": "runtime_hotstate.prenormalized_hottemp_namespace",
+      "iterations": 2000000,
+      "samples": 7,
+      "mean_seconds": 0.525396599999762,
+      "ops_per_second": 3806648.1587450434,
+      "mean_ns_per_op": 262.69829999988093,
+      "sample_seconds": [
+        0.5156001001596451,
+        0.518382899928838,
+        0.5321959999855608,
+        0.5182050000876188,
+        0.5086528998799622,
+        0.5580200999975204,
+        0.5267191999591887
+      ]
+    },
+    {
+      "title": "runtime_hotstate.abcmapping_temp_check",
+      "iterations": 2000000,
+      "samples": 7,
+      "mean_seconds": 1.102849928595658,
+      "ops_per_second": 1813483.3653630018,
+      "mean_ns_per_op": 551.4249642978289,
+      "sample_seconds": [
+        1.1474005000200123,
+        1.096440700115636,
+        1.081555699929595,
+        1.083999700145796,
+        1.0921988999471068,
+        1.1039186001289636,
+        1.1144353998824954
+      ]
+    }
+  ],
+  "artifact_path": "E:\\swarmauri_github\\tigrbl\\pkgs\\core\\tigrbl_tests\\tests\\perf\\runtime_hotstate_microbench.json"
+}

@@ -1,0 +1,58 @@
+"""Flask implementation for the WebTransportClientStreamTable Widget route surface."""
+
+from __future__ import annotations
+
+from flask import Flask, jsonify, request
+from sqlalchemy import String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from sqlalchemy.pool import StaticPool
+
+from .runtime import ROUTES
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class WidgetRow(Base):
+    __tablename__ = "widgets_web_transport_client_stream_table"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+
+
+engine = create_engine(
+    "sqlite+pysqlite://",
+    connect_args={"check_same_thread": False},
+    poolclass=StaticPool,
+    future=True,
+)
+Base.metadata.create_all(engine)
+app = Flask(__name__)
+
+
+@app.get("/healthz")
+def healthz():
+    return jsonify({"status": "ok"})
+
+
+@app.get("/openapi.json")
+def openapi_json():
+    return jsonify(
+        {
+            "openapi": "3.1.0",
+            "paths": {
+                path: {method.lower(): {} for method in methods}
+                for path, methods in ROUTES
+            },
+        }
+    )
+
+
+@app.post("/widgetwebtransportclientstreamtable")
+def create_widget():
+    payload = request.get_json()
+    with Session(engine) as session:
+        row = WidgetRow(id=payload["id"], name=payload["name"])
+        session.add(row)
+        session.commit()
+        return jsonify({"id": row.id, "name": row.name}), 201

@@ -1,0 +1,53 @@
+{
+  "field_count": 16,
+  "iterations": 250000,
+  "samples": 5,
+  "artifact_path": "E:\\swarmauri_github\\tigrbl\\pkgs\\core\\tigrbl_tests\\tests\\perf\\validation_guard_strategy_microbench.json",
+  "results": [
+    {
+      "title": "validation_guard.field_plan_loop",
+      "iterations": 250000,
+      "samples": 5,
+      "mean_seconds": 0.5197008599760011,
+      "ops_per_second": 481045.961731802,
+      "mean_ns_per_op": 2078.803439904005,
+      "sample_seconds": [
+        0.5184246998978779,
+        0.518487700028345,
+        0.5175973000004888,
+        0.5272816999349743,
+        0.5167129000183195
+      ]
+    },
+    {
+      "title": "validation_guard.required_index_loop",
+      "iterations": 250000,
+      "samples": 5,
+      "mean_seconds": 0.16336098001338542,
+      "ops_per_second": 1530353.209068136,
+      "mean_ns_per_op": 653.4439200535418,
+      "sample_seconds": [
+        0.1602843999862671,
+        0.1567151000490412,
+        0.16990860004443675,
+        0.1654012999497354,
+        0.16449550003744662
+      ]
+    },
+    {
+      "title": "validation_guard.bytes_equality",
+      "iterations": 250000,
+      "samples": 5,
+      "mean_seconds": 0.050919600017368796,
+      "ops_per_second": 4909700.781520759,
+      "mean_ns_per_op": 203.67840006947517,
+      "sample_seconds": [
+        0.04796859994530678,
+        0.05285670002922416,
+        0.055977400043047965,
+        0.0513318000594154,
+        0.04646350000984967
+      ]
+    }
+  ]
+}

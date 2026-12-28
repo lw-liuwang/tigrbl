@@ -1,0 +1,94 @@
+{
+  "transport_only": {
+    "25": {
+      "tigrbl": {
+        "scenario": "tigrbl-ws-transport-25",
+        "endpoint": "/ws/echo",
+        "ops": 25,
+        "warmup_ops": 5,
+        "ops_per_second": 14445.02204942623,
+        "total_execution_time_seconds": 0.0017307000234723091,
+        "persisted_row_count": 0,
+        "shared_runner": "direct ASGI websocket session"
+      },
+      "fastapi": {
+        "scenario": "fastapi-ws-transport-25",
+        "endpoint": "/ws/echo",
+        "ops": 25,
+        "warmup_ops": 5,
+        "ops_per_second": 28042.625480931423,
+        "total_execution_time_seconds": 0.0008914999780245125,
+        "persisted_row_count": 0,
+        "shared_runner": "direct ASGI websocket session"
+      }
+    },
+    "250": {
+      "tigrbl": {
+        "scenario": "tigrbl-ws-transport-250",
+        "endpoint": "/ws/echo",
+        "ops": 250,
+        "warmup_ops": 5,
+        "ops_per_second": 14894.428306706517,
+        "total_execution_time_seconds": 0.016784799983724952,
+        "persisted_row_count": 0,
+        "shared_runner": "direct ASGI websocket session"
+      },
+      "fastapi": {
+        "scenario": "fastapi-ws-transport-250",
+        "endpoint": "/ws/echo",
+        "ops": 250,
+        "warmup_ops": 5,
+        "ops_per_second": 28190.295751206348,
+        "total_execution_time_seconds": 0.008868300006724894,
+        "persisted_row_count": 0,
+        "shared_runner": "direct ASGI websocket session"
+      }
+    }
+  },
+  "db_backed": {
+    "25": {
+      "tigrbl": {
+        "scenario": "tigrbl-ws-db-25",
+        "endpoint": "/ws/items",
+        "ops": 25,
+        "warmup_ops": 5,
+        "ops_per_second": 170.35194712937178,
+        "total_execution_time_seconds": 0.1467549999943003,
+        "persisted_row_count": 25,
+        "shared_runner": "direct ASGI websocket session"
+      },
+      "fastapi": {
+        "scenario": "fastapi-ws-db-25",
+        "endpoint": "/ws/items",
+        "ops": 25,
+        "warmup_ops": 5,
+        "ops_per_second": 176.45148993662622,
+        "total_execution_time_seconds": 0.14168200001586229,
+        "persisted_row_count": 25,
+        "shared_runner": "direct ASGI websocket session"
+      }
+    },
+    "250": {
+      "tigrbl": {
+        "scenario": "tigrbl-ws-db-250",
+        "endpoint": "/ws/items",
+        "ops": 250,
+        "warmup_ops": 5,
+        "ops_per_second": 179.6716479079343,
+        "total_execution_time_seconds": 1.3914270999957807,
+        "persisted_row_count": 250,
+        "shared_runner": "direct ASGI websocket session"
+      },
+      "fastapi": {
+        "scenario": "fastapi-ws-db-250",
+        "endpoint": "/ws/items",
+        "ops": 250,
+        "warmup_ops": 5,
+        "ops_per_second": 178.83462204045685,
+        "total_execution_time_seconds": 1.3979395999922417,
+        "persisted_row_count": 250,
+        "shared_runner": "direct ASGI websocket session"
+      }
+    }
+  }
+}

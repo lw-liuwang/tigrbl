@@ -1,0 +1,53 @@
+schema_version: "0.2.0"
+kind: "adr"
+id: "adr:1000"
+number: 1000
+slug: "concrete-runtime-kernel-import-boundary"
+title: "Concrete runtime-kernel import boundary"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Concrete supplies declarations and configured handlers. At ASGI ingress, tigrbl_runtime forwards the original scope, receive, and send directly to the configured kernel entry point."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    status: "draft"
+    note: "Created to enforce that only tigrbl_runtime imports tigrbl_kernel."
+    at: "2026-04-21T12:43:31Z"
+references: []
+body: |-
+  ## Decision
+  
+  1. `tigrbl_concrete` must not import `tigrbl_kernel` directly or indirectly through literal dynamic import calls.
+  2. `tigrbl_runtime` is the only package allowed to import and own `tigrbl_kernel` integration.
+  3. Concrete App and Router objects may notify an already-attached runtime instance that its compiled plan changed, but they must not reach into the default kernel singleton.
+  4. Runtime-owned kernel invalidation remains valid only through runtime-owned objects and APIs.
+  5. Package metadata for `tigrbl_concrete` must not declare a direct dependency on `tigrbl-kernel`.
+  
+  ## Context
+  
+  `tigrbl_concrete` provides concrete authoring, route, docs, dependency, and response surfaces. The kernel is a lower execution authority and must remain behind `tigrbl_runtime` so concrete surfaces cannot bypass runtime compilation or own kernel lifecycle details.
+  
+  ## ASGI entry point
+
+  Concrete supplies app configuration, route registrations, lifecycle handlers, and public compatibility adapters before ingress. `TigrblApp.__call__` delegates the inbound ASGI call to `tigrbl_runtime`. For each call, `tigrbl_runtime` only forwards the original `scope`, `receive`, and `send` to the configured kernel ASGI entry point. It must pass the same objects without projection, mutation, or wrapping.
+
+  The kernel invokes the atoms scope projector under ADR-1020, selects the execution path under ADR-1047, and directs lifecycle execution under ADR-1139. Atoms perform the effects selected by the kernel. ADR-1203 applies this handoff to authored route handlers.
+
+  ## Verification
+
+  Keep the source import, package dependency, and isolated package import checks. Add a behavioral check through the public app entry point that verifies identity-preserving runtime forwarding, kernel-led atoms projection, and kernel selection for HTTP, WebSocket, WebTransport, and lifespan. The check observes the resulting response, session events, or lifecycle notifications.
+
+  ## Consequences
+  
+  - Concrete package code remains an authoring/projection layer, not a kernel integration layer.
+  - Kernel cache and plan invalidation are runtime responsibilities.
+  - Any future concrete-to-kernel import is a governed architecture violation.
+  
+  ## Rejected Alternatives
+  
+  - Allowing concrete App or Router objects to import `_default_kernel` for convenience.
+  - Treating default-kernel invalidation as a concrete package responsibility.
+  - Relying only on dependency metadata without static source guards.

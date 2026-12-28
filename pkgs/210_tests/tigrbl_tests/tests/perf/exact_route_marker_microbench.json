@@ -1,0 +1,41 @@
+{
+  "iterations": 75000,
+  "samples": 5,
+  "method_count": 4,
+  "routes_per_method": 512,
+  "target_method_id": 2,
+  "target_local_index": 448,
+  "artifact_path": "E:\\swarmauri_github\\tigrbl\\pkgs\\core\\tigrbl_tests\\tests\\perf\\exact_route_marker_microbench.json",
+  "results": [
+    {
+      "title": "exact_route.marker_search.raw_lane",
+      "iterations": 75000,
+      "samples": 5,
+      "mean_seconds": 0.3962365800514817,
+      "ops_per_second": 189280.85839589947,
+      "mean_ns_per_op": 5283.154400686423,
+      "sample_seconds": [
+        0.39846400008536875,
+        0.4092946001328528,
+        0.4060992000158876,
+        0.38699740008451045,
+        0.380327699938789
+      ]
+    },
+    {
+      "title": "exact_route.marker_search.python_bucket_scan",
+      "iterations": 75000,
+      "samples": 5,
+      "mean_seconds": 1.9020428800489753,
+      "ops_per_second": 39431.28768898672,
+      "mean_ns_per_op": 25360.571733986337,
+      "sample_seconds": [
+        1.8372720000334084,
+        1.9562125001102686,
+        1.9091060000937432,
+        1.9002526998519897,
+        1.9073712001554668
+      ]
+    }
+  ]
+}

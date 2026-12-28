@@ -1,0 +1,544 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.0774905999423936,
+          "execution_total_seconds": 0.6801868999609724,
+          "ops_per_second": 367.5460377351349,
+          "time_per_op_seconds": {
+            "min": 0.0022214000346139073,
+            "mean": 0.002709932002238929,
+            "max": 0.007173600024543703
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.1141125001013279,
+          "execution_total_seconds": 3.337274699937552,
+          "ops_per_second": 74.91142398456982,
+          "time_per_op_seconds": {
+            "min": 0.008312900085002184,
+            "mean": 0.013323484397493302,
+            "max": 0.0654785999795422
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.07980169996153563,
+          "execution_total_seconds": 0.6316906999563798,
+          "ops_per_second": 395.76330634163725,
+          "time_per_op_seconds": {
+            "min": 0.002211000071838498,
+            "mean": 0.002517094795592129,
+            "max": 0.007008200045675039
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.060174599988386035,
+          "execution_total_seconds": 2.5172079000622034,
+          "ops_per_second": 99.31638939867548,
+          "time_per_op_seconds": {
+            "min": 0.007636999944224954,
+            "mean": 0.010047025598119944,
+            "max": 0.018968200078234076
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.06789369997568429,
+          "execution_total_seconds": 2.5711069999961182,
+          "ops_per_second": 97.23438192201937,
+          "time_per_op_seconds": {
+            "min": 0.008129999972879887,
+            "mean": 0.010261848401278258,
+            "max": 0.018315900000743568
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.07683290005661547,
+          "execution_total_seconds": 0.7346682000206783,
+          "ops_per_second": 340.2896708921978,
+          "time_per_op_seconds": {
+            "min": 0.0022607999853789806,
+            "mean": 0.0029269511993043123,
+            "max": 0.007304200087673962
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.06666110001970083,
+          "execution_total_seconds": 2.444997499929741,
+          "ops_per_second": 102.24959330518087,
+          "time_per_op_seconds": {
+            "min": 0.00793969992082566,
+            "mean": 0.009759024793282152,
+            "max": 0.01642209989950061
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.07843749993480742,
+          "execution_total_seconds": 0.6730540000135079,
+          "ops_per_second": 371.4412216478657,
+          "time_per_op_seconds": {
+            "min": 0.002236700034700334,
+            "mean": 0.00268154920078814,
+            "max": 0.0065110999858006835
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.07368119992315769,
+          "execution_total_seconds": 2.2203779000556096,
+          "ops_per_second": 112.59344636502584,
+          "time_per_op_seconds": {
+            "min": 0.007555900025181472,
+            "mean": 0.008862653201911598,
+            "max": 0.01540150004439056
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.08481460006441921,
+          "execution_total_seconds": 1.8321996999438852,
+          "ops_per_second": 136.44800837357235,
+          "time_per_op_seconds": {
+            "min": 0.0027487999759614468,
+            "mean": 0.007304407202173025,
+            "max": 0.45024409994948655
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.09790379996411502,
+          "execution_total_seconds": 0.9929971999954432,
+          "ops_per_second": 251.7630462615073,
+          "time_per_op_seconds": {
+            "min": 0.0024658000329509377,
+            "mean": 0.003954751596786082,
+            "max": 0.016646899981424212
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.0777202999452129,
+          "execution_total_seconds": 2.872021700022742,
+          "ops_per_second": 87.04669606013783,
+          "time_per_op_seconds": {
+            "min": 0.008770700078457594,
+            "mean": 0.011462510799523443,
+            "max": 0.016730999923311174
+          }
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.08617479994427413,
+          "execution_total_seconds": 0.8466155999340117,
+          "ops_per_second": 295.29340118406265,
+          "time_per_op_seconds": {
+            "min": 0.002356399898417294,
+            "mean": 0.0033728007902391255,
+            "max": 0.007926899939775467
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.0777479000389576,
+          "execution_total_seconds": 2.699092699913308,
+          "ops_per_second": 92.6237175951866,
+          "time_per_op_seconds": {
+            "min": 0.00870150001719594,
+            "mean": 0.010772609203122556,
+            "max": 0.018180899904109538
+          }
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.08318199997302145,
+          "execution_total_seconds": 0.7659661999205127,
+          "ops_per_second": 326.38515906569177,
+          "time_per_op_seconds": {
+            "min": 0.002270100056193769,
+            "mean": 0.003051380802411586,
+            "max": 0.012031399994157255
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.061743599944747984,
+          "execution_total_seconds": 2.736602299963124,
+          "ops_per_second": 91.35415840415276,
+          "time_per_op_seconds": {
+            "min": 0.008760099997743964,
+            "mean": 0.01092347520031035,
+            "max": 0.01983760006260127
+          }
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.06624499999452382,
+          "execution_total_seconds": 3.1447976999916136,
+          "ops_per_second": 79.49636951231129,
+          "time_per_op_seconds": {
+            "min": 0.009283100022003055,
+            "mean": 0.012550818403251469,
+            "max": 0.021180700045078993
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.09482809994369745,
+          "execution_total_seconds": 0.8820818000240251,
+          "ops_per_second": 283.4204265332204,
+          "time_per_op_seconds": {
+            "min": 0.002341299899853766,
+            "mean": 0.003513930003158748,
+            "max": 0.011683400021865964
+          }
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.126165600027889,
+          "execution_total_seconds": 0.8449181999312714,
+          "ops_per_second": 295.88663141631446,
+          "time_per_op_seconds": {
+            "min": 0.002302300068549812,
+            "mean": 0.003365683604031801,
+            "max": 0.008410700014792383
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "httpxtransport",
+          "shared_runner": "httpx.AsyncClient over uvicorn real HTTP transport",
+          "ops": 250,
+          "first_start_seconds": 0.06239320000167936,
+          "execution_total_seconds": 3.162935100030154,
+          "ops_per_second": 79.04050892401068,
+          "time_per_op_seconds": {
+            "min": 0.009737699991092086,
+            "mean": 0.012624812798108906,
+            "max": 0.026510800002142787
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 367.5460377351349,
+        "fastapi": 74.91142398456982
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 292.6346137505651,
+      "throughput_ratio_tigrbl_over_fastapi": 4.906408371183034
+    },
+    {
+      "step": 2,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 395.76330634163725,
+        "fastapi": 99.31638939867548
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 296.44691694296176,
+      "throughput_ratio_tigrbl_over_fastapi": 3.984874085111629
+    },
+    {
+      "step": 3,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 340.2896708921978,
+        "fastapi": 97.23438192201937
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 243.05528897017845,
+      "throughput_ratio_tigrbl_over_fastapi": 3.4996846194292206
+    },
+    {
+      "step": 4,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 371.4412216478657,
+        "fastapi": 102.24959330518087
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 269.1916283426848,
+      "throughput_ratio_tigrbl_over_fastapi": 3.6326914331995215
+    },
+    {
+      "step": 5,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 136.44800837357235,
+        "fastapi": 112.59344636502584
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 23.85456200854651,
+      "throughput_ratio_tigrbl_over_fastapi": 1.2118645691971313
+    },
+    {
+      "step": 6,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 251.7630462615073,
+        "fastapi": 87.04669606013783
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 164.71635020136947,
+      "throughput_ratio_tigrbl_over_fastapi": 2.892275728507514
+    },
+    {
+      "step": 7,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 295.29340118406265,
+        "fastapi": 92.6237175951866
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 202.66968358887604,
+      "throughput_ratio_tigrbl_over_fastapi": 3.1880970538739013
+    },
+    {
+      "step": 8,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 326.38515906569177,
+        "fastapi": 91.35415840415276
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 235.031000661539,
+      "throughput_ratio_tigrbl_over_fastapi": 3.5727455078920087
+    },
+    {
+      "step": 9,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 283.4204265332204,
+        "fastapi": 79.49636951231129
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 203.92405702090912,
+      "throughput_ratio_tigrbl_over_fastapi": 3.5651996219692546
+    },
+    {
+      "step": 10,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 295.88663141631446,
+        "fastapi": 79.04050892401068
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 216.84612249230378,
+      "throughput_ratio_tigrbl_over_fastapi": 3.7434808485453837
+    }
+  ],
+  "summary": {
+    "transport_kind": "httpxtransport",
+    "ops": 250,
+    "round_count": 10,
+    "step_count": 10,
+    "throughput_ratio_target": 1.25,
+    "ops_per_second": {
+      "tigrbl": {
+        "min": 136.44800837357235,
+        "max": 395.76330634163725,
+        "mean": 306.4236909451205,
+        "stddev": 70.80517929677006,
+        "median": 311.13589524100314,
+        "iqr": 74.3432758284697,
+        "outliers": 1
+      },
+      "fastapi": {
+        "min": 74.91142398456982,
+        "max": 112.59344636502584,
+        "mean": 91.58666854712706,
+        "stddev": 11.180402696829148,
+        "median": 91.98893799966967,
+        "iqr": 17.411936380243517,
+        "outliers": 0
+      }
+    },
+    "delta_ops_per_second_tigrbl_minus_fastapi": 214.83702239799342,
+    "delta_ops_per_second_tigrbl_minus_fastapi_summary": {
+      "min": 23.85456200854651,
+      "max": 296.44691694296176,
+      "mean": 214.8370223979934,
+      "stddev": 74.91908035327654,
+      "median": 225.9385615769214,
+      "iqr": 59.674266552673885,
+      "outliers": 1
+    },
+    "throughput_ratio_tigrbl_over_fastapi": 3.345723736937176
+  }
+}

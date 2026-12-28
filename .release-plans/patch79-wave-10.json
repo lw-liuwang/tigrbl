@@ -1,0 +1,39 @@
+{
+  "semver": "declared",
+  "prerelease": false,
+  "package_selection": [
+    "tigrbl-concrete"
+  ],
+  "python": [
+    {
+      "name": "tigrbl-concrete",
+      "version": "0.4.9",
+      "path": "pkgs/070_concrete/tigrbl_concrete/pyproject.toml",
+      "old_version": "0.4.9"
+    }
+  ],
+  "pypi": [
+    {
+      "name": "tigrbl-concrete",
+      "version": "0.4.9",
+      "path": "pkgs/070_concrete/tigrbl_concrete/pyproject.toml",
+      "old_version": "0.4.9"
+    }
+  ],
+  "pypi_skipped": [],
+  "github_releases": [
+    {
+      "kind": "pypi",
+      "tag": "tigrbl-concrete==0.4.9",
+      "name": "tigrbl-concrete",
+      "version": "0.4.9",
+      "path": "pkgs/070_concrete/tigrbl_concrete/pyproject.toml",
+      "old_version": "0.4.9"
+    }
+  ],
+  "changed_files": [],
+  "review": {
+    "prepared_commit": "047cd02dbe32c1c55aecbb3e897e46dcd07adf7d",
+    "source_tree_sha256": "16ba69d031d6d007e03ce17ca8f63650e46b7c60daed7f9dd2f0215e6c6be993"
+  }
+}

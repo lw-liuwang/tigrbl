@@ -1,0 +1,80 @@
+name: CLI Smoke
+
+on:
+  workflow_call:
+    outputs:
+      trusted:
+        value: ${{ jobs.runner-policy.outputs.trusted }}
+    inputs:
+      policy_only:
+        type: boolean
+        default: false
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+jobs:
+  runner-policy:
+    if: ${{ inputs.policy_only && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'master' && !endsWith(github.actor, '[bot]') && !endsWith(github.event.pull_request.user.login, '[bot]') }}
+    # The API-only trust check must be able to run while the test pool is busy.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      trusted: ${{ steps.verify.outputs.trusted }}
+    steps:
+      - id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          github_get() {
+            printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN" |
+              curl --config - --fail --silent --show-error --max-time 30 \
+                "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1"
+          }
+          pr=$(github_get "pulls/$PR_NUMBER")
+          head=$(jq -er '[.head.repo.full_name, .head.sha] | join(":")' <<< "$pr")
+          [[ "$head" == "$GITHUB_REPOSITORY:$PR_HEAD_SHA" ]] || exit 0
+          author=$(jq -er '.user.login | @uri' <<< "$pr")
+          access=$(github_get "collaborators/$author/permission" | jq -er .permission)
+          case "$access" in
+            admin|maintain|write) echo "trusted=true" >> "$GITHUB_OUTPUT" ;;
+          esac
+  cli-smoke:
+    if: ${{ !inputs.policy_only }}
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: >-
+          ${{ fromJSON(github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+            '["3.11"]' || '["3.11","3.12","3.13","3.14","3.15"]') }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: ./.github/actions/setup-ci
+        with:
+          python-version: ${{ matrix.python-version }}
+          typing: 'false'
+
+      - name: Check release version contracts
+        if: matrix.python-version == '3.11'
+        run: uv run --no-sync python -m pytest --noconftest -q tools/release/tests/test_module_release_versions.py
+
+      - name: Run CLI smoke and server-compat tests
+        run: uv run --no-sync python -m pytest --noconftest -q pkgs/210_tests/tigrbl_tests/tests/unit/test_cli_cmds.py pkgs/210_tests/tigrbl_tests/tests/unit/test_cli_srv.py -p no:cacheprovider

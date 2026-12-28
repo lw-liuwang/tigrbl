@@ -1,0 +1,46 @@
+name: Gate D Reproducibility
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+
+jobs:
+  gate-d-reproducibility:
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: ./.github/actions/setup-ci
+        with:
+          python-version: ${{ matrix.python-version }}
+          typing: 'false'
+          source-path: 'false'
+
+      - name: Run Gate D package and installed-package smokes
+        run: |
+          uv run --no-sync python tools/conformance/clean_room_package_smoke.py --manifest-out docs/conformance/dev/0.3.18.dev1/artifacts/clean-room-package-manifest.json
+          uv run --no-sync python tools/conformance/installed_package_smoke.py --manifest-out docs/conformance/dev/0.3.18.dev1/artifacts/installed-package-smoke-manifest.json
+
+      - name: Validate Gate D reproducibility closure
+        run: uv run --no-sync python tools/ci/validate_gate_d_reproducibility.py
+
+      - name: Run Gate D validator tests
+        run: uv run --no-sync python -m pytest -q tools/ci/tests/test_gate_d_reproducibility.py -p no:cacheprovider

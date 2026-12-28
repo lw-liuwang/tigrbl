@@ -1,0 +1,1 @@
+{"claimable":false,"early_data_policy":"edge-replay-guarded","origin_static_policy":"edge-static","profile":"strict-h3-edge","proxy_contract":"edge-normalized","qlog_export":"experimental-only","quic_metrics":["connections","handshake","retry","migration"],"transport":"http/3-edge"}

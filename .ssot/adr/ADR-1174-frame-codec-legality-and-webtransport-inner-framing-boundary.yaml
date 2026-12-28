@@ -1,0 +1,33 @@
+schema_version: "0.8.0"
+kind: "adr"
+id: "adr:1174"
+number: 1174
+slug: "frame-codec-legality-and-webtransport-inner-framing-boundary"
+title: "Frame Codec Legality And WebTransport Inner Framing Boundary"
+status: "accepted"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Runtime codec lookup is separate from binding legality. JSON, JSON-RPC, NDJSON, text, bytes, and binary are distinct frame representations. WebTransport has no top-level app framing, while application payload framing is lane-scoped through inner_framing after lane legality validation. Unsupported or undeclared lane/framing combinations fail closed and must not silently fall back to generic JSON or text."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-06-17T08:29:22Z"
+    note: "WebTransport inner framing remains lane-local and must be enforced before inner payload encode/decode dispatch; JSON-RPC and NDJSON remain distinct framings."
+    status: "accepted"
+  -
+    at: "2026-06-17T10:09:34Z"
+    note: "Updated by adr:1182: h11 h2 h3 and WebTransport stream initiator legality is binding-policy metadata, not a runtime frame-codec variant."
+    status: "accepted"
+  -
+    at: "2026-06-26T06:54:16Z"
+    note: "Extended by adr:1198 to keep WebTransport control-plane command framing lane-local."
+    status: "accepted"
+  -
+    status: "accepted"
+    note: "Clarified by adr:1202: record boundaries and stream lifetime are independent framing concerns."
+    at: "2026-08-03T21:48:38Z"
+references: []
+body: |-
+  Runtime codec lookup is separate from binding legality. JSON, JSON-RPC, NDJSON, text, bytes, and binary are distinct frame representations. WebTransport has no top-level app framing, while application payload framing is lane-scoped through inner_framing after lane legality validation. Unsupported or undeclared lane/framing combinations fail closed and must not silently fall back to generic JSON or text.

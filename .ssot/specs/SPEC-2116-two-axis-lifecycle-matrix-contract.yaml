@@ -1,0 +1,34 @@
+schema_version: "0.2.0"
+kind: "spec"
+id: "spc:2116"
+number: 2116
+slug: "two-axis-lifecycle-matrix-contract"
+title: "Two-Axis Lifecycle Matrix Contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Two-Axis Lifecycle Matrix Contract"
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  ## Intent
+  
+  Declare the authoritative two-axis lifecycle matrix where rows are runtime family and subevent selectors and columns are kernel phases.
+  
+  ## Contract
+  
+  Subevents are not phases. Every executable unit has exactly one primary subevent. Matrix cells are compiler input and declare participation, hookability, transaction unit, loop region, and legality metadata.
+  
+  The row axis must use canonical runtime family and subevent selectors derived from the governed `tigr-asgi-contract` vocabulary.
+  
+  The phase axis and matrix-cell legality metadata are Tigrbl-owned compiler concerns, but the row axis does not define an alternate canonical family set.
+  
+  Legacy labels such as `socket`, `event_stream`, and repo-local `response` may be accepted only at compatibility boundaries and must be normalized before row generation.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1101"
+  - "adr:1106"
+  - "adr:1109"

@@ -1,0 +1,43 @@
+schema_version: "0.2.0"
+kind: "adr"
+id: "adr:1091"
+number: 1091
+slug: "contract-derived-runtime-event-vocabulary"
+title: "Contract-derived runtime event vocabulary"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Protocol growth across REST, JSON-RPC, stream, SSE, WebSocket, WebTransport, static, lifespan, callbacks, and webhooks requires a stable split between wire input, semantic runtime classification, and atom execution."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  ## Decision
+  
+  1. Tigrbl distinguishes three runtime event vocabularies: transport events, derived semantic subevents, and kernel anchor events.
+  2. Transport events are server or ASGI boundary facts.
+  3. Derived semantic subevents are Tigrbl runtime semantics derived after binding, exchange, family, framing, and scope normalization.
+  4. The canonical family and subevent vocabulary for derived semantic subevents is contract-derived from the governed `tigr-asgi-contract` release targeted by this repository.
+  5. Tigrbl may add compiler metadata, phase legality, transaction-unit metadata, loop-region metadata, and compatibility aliases, but it may not invent a competing canonical runtime family set.
+  6. The canonical runtime family set is `request`, `session`, `message`, `stream`, and `datagram`.
+  7. Legacy labels such as `socket`, `event_stream`, and any repo-local family token outside the governed contract set are compatibility aliases only and must not be emitted as canonical runtime metadata.
+  8. Kernel anchor events remain atom-ordering and phase-placement facts and are not interchangeable with transport events or derived semantic subevents.
+  9. No implementation may treat these vocabularies as interchangeable.
+  
+  ## Context
+  
+  Protocol growth across REST, JSON-RPC, stream, SSE, WebSocket, WebTransport, static, lifespan, callbacks, and webhooks requires a stable split between wire input, semantic runtime classification, and atom execution.
+  
+  ## Consequences
+  
+  - Transport adapters preserve ASGI-shaped boundaries.
+  - Runtime planning may derive richer subevents without replacing ASGI.
+  - Runtime family and subevent drift is fail-closed against the governed contract vocabulary.
+  - Local names such as `socket` and `event_stream` move to compatibility-only normalization paths.
+  - Kernel compilation keeps atom anchors compact and protocol-neutral.
+  
+  ## Related
+  
+  ADR-1005, ADR-1006, ADR-1008, ADR-1009, ADR-1023, ADR-1024, ADR-1068.

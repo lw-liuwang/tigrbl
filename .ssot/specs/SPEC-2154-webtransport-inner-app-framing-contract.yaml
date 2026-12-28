@@ -1,0 +1,89 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:2154"
+number: 2154
+slug: "webtransport-inner-app-framing-contract"
+title: "WebTransport Inner App Framing Contract"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Govern inner application framing for WebTransport without confusing it with the outer WebTransport transport identity."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-05-27T17:42:30Z"
+    note: "Updated WebTransport inner app framing with lane-specific legality."
+    status: "draft"
+  -
+    at: "2026-05-27T18:17:37Z"
+    note: "Updated WebTransport inner framing contract with stream-boundary and datagram exclusion rules."
+    status: "draft"
+  -
+    at: "2026-05-28T00:49:23Z"
+    note: "Updated WebTransport inner framing contract to use profile-local terminology."
+    status: "draft"
+  -
+    at: "2026-06-17T08:29:31Z"
+    note: "WebTransport inner framing contract updated to require lane legality validation before stream or datagram payload encode/decode dispatch."
+    status: "draft"
+  -
+    at: "2026-06-17T10:11:10Z"
+    note: "Updated by adr:1182: WebTransport inner framing remains lane-local while bidirectional stream initiator metadata must be preserved separately from framing."
+    status: "draft"
+references: []
+body: |-
+  ## Intent
+  
+  Govern inner application framing for WebTransport without confusing it with the outer WebTransport transport identity.
+  
+  ## Contract
+  
+  WebTransport is governed through `WebTransportBindingSpec` profiles or equivalent `WebTransportProtocolBindingSpec` carrier declarations:
+  
+  - `session`
+  - `bidi_stream`
+  - `unidi_client_stream`
+  - `unidi_server_stream`
+  - `datagram`
+  
+  The `session` profile carries session lifecycle metadata and has no app-level payload framing.
+  
+  The stream profiles may carry app-level framed payloads only when a lane-local `FramingSpec` is legal for that profile and record-boundary behavior is explicit.
+  
+  The datagram profile may carry `bytes`, `binary`, `text`, or `json` payloads. `jsonrpc` and `ndjson` are excluded by default for datagrams because datagrams do not provide reliable stream continuity or ordered record sequencing.
+  
+  `message` is not a peer native WebTransport profile. Message-shaped application records live inside stream or datagram payload framing where explicitly supported.
+  
+  ## Required Separation
+  
+  `webtransport` identifies the outer transport/session layer, not an app-level framing.
+  
+  `framing` identifies inner app-level payload interpretation.
+  
+  `profile` identifies which WebTransport carrier is being used.
+  
+  In a multiplexed WebTransport session, each stream or datagram keeps its own payload framing metadata. A selected framing on one stream or datagram must not bleed into another lane, and datagram framing restrictions continue to apply even when streams in the same session allow broader record-oriented framing.
+  
+  Each operation binding that targets WebTransport must identify the selected profile and, where a session uses more than one carrier, a stable lane name or purpose. Examples include `control` for the first bidirectional stream, `events` for server streams, `upload` for client streams, and `presence` for datagrams.
+  
+  ## Validation
+  
+  Tests must reject claims that WebTransport top-level metadata proves JSON, JSON-RPC, NDJSON, binary, bytes, text, or message support inside any WebTransport profile.
+  
+  Tests must reject a native WebTransport `message` profile unless a later ADR explicitly adds one.
+  
+  Tests that claim Tigrcorn-backed WebTransport multiplexing must prove lane-local framing preservation across at least two streams and two datagrams in one session.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1096"
+  - "adr:1007"
+  - "adr:1006"
+  - "adr:1023"
+  - "adr:1131"
+  - "adr:1132"
+  - "adr:1133"
+  - "adr:1134"
+  - "adr:1182"
+  - "adr:1202"

@@ -1,0 +1,544 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.029065300012007356,
+          "execution_total_seconds": 0.5678522000089288,
+          "ops_per_second": 440.2554044803719,
+          "time_per_op_seconds": {
+            "min": 0.0013794000260531902,
+            "mean": 0.0022585964021272957,
+            "max": 0.055828899960033596
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.011771599994972348,
+          "execution_total_seconds": 2.9073091000318527,
+          "ops_per_second": 85.99016870867325,
+          "time_per_op_seconds": {
+            "min": 0.006336200051009655,
+            "mean": 0.011611053199041635,
+            "max": 0.15971299994271249
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.02395629999227822,
+          "execution_total_seconds": 0.40019820001907647,
+          "ops_per_second": 624.690465844382,
+          "time_per_op_seconds": {
+            "min": 0.0013393000699579716,
+            "mean": 0.0015923207951709629,
+            "max": 0.035448500071652234
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.00831360009033233,
+          "execution_total_seconds": 3.4229691999498755,
+          "ops_per_second": 73.03600628473691,
+          "time_per_op_seconds": {
+            "min": 0.006638299906626344,
+            "mean": 0.013672487998381257,
+            "max": 0.24438869999721646
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.007681500050239265,
+          "execution_total_seconds": 3.433553099981509,
+          "ops_per_second": 72.81087337817678,
+          "time_per_op_seconds": {
+            "min": 0.006444100057706237,
+            "mean": 0.013713761204387992,
+            "max": 0.22634940000716597
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.03453599999193102,
+          "execution_total_seconds": 0.45907440001610667,
+          "ops_per_second": 544.5740385245371,
+          "time_per_op_seconds": {
+            "min": 0.0013461998896673322,
+            "mean": 0.001826167996507138,
+            "max": 0.042691599926911294
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.010703700012527406,
+          "execution_total_seconds": 2.946804300067015,
+          "ops_per_second": 84.83766634734265,
+          "time_per_op_seconds": {
+            "min": 0.006434899987652898,
+            "mean": 0.011769143596291541,
+            "max": 0.16173729998990893
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.025814699940383434,
+          "execution_total_seconds": 0.4086894999491051,
+          "ops_per_second": 611.7113359436271,
+          "time_per_op_seconds": {
+            "min": 0.0013309000059962273,
+            "mean": 0.0016263427957892418,
+            "max": 0.0450109998928383
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.007935800007544458,
+          "execution_total_seconds": 3.4059826000593603,
+          "ops_per_second": 73.40025753380036,
+          "time_per_op_seconds": {
+            "min": 0.006221699994057417,
+            "mean": 0.01360618639877066,
+            "max": 0.2271172000328079
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.027534699998795986,
+          "execution_total_seconds": 0.41935710003599524,
+          "ops_per_second": 596.1506314750397,
+          "time_per_op_seconds": {
+            "min": 0.0013356999261304736,
+            "mean": 0.00166831119870767,
+            "max": 0.03555529995355755
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.025071099982596934,
+          "execution_total_seconds": 0.7312554999953136,
+          "ops_per_second": 341.8777704941736,
+          "time_per_op_seconds": {
+            "min": 0.0013723999727517366,
+            "mean": 0.002913342806510627,
+            "max": 0.2227340000681579
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.008841199916787446,
+          "execution_total_seconds": 3.010274300002493,
+          "ops_per_second": 83.04891019392916,
+          "time_per_op_seconds": {
+            "min": 0.006896600010804832,
+            "mean": 0.012020258397329599,
+            "max": 0.2228970000287518
+          }
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.024041000055149198,
+          "execution_total_seconds": 0.4982146000256762,
+          "ops_per_second": 501.7917981269836,
+          "time_per_op_seconds": {
+            "min": 0.001375499996356666,
+            "mean": 0.0019813448041677475,
+            "max": 0.03686430002562702
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.008582500042393804,
+          "execution_total_seconds": 3.9546733999159187,
+          "ops_per_second": 63.21634550284615,
+          "time_per_op_seconds": {
+            "min": 0.0064347999868914485,
+            "mean": 0.01579788680607453,
+            "max": 0.23258569999597967
+          }
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.026318199932575226,
+          "execution_total_seconds": 0.4110415999311954,
+          "ops_per_second": 608.2109451740353,
+          "time_per_op_seconds": {
+            "min": 0.0013438999885693192,
+            "mean": 0.001635287997778505,
+            "max": 0.035433500073850155
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.007836500066332519,
+          "execution_total_seconds": 3.8893353999592364,
+          "ops_per_second": 64.27833403172691,
+          "time_per_op_seconds": {
+            "min": 0.006049000076018274,
+            "mean": 0.01553660920355469,
+            "max": 0.22492800001055002
+          }
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "results": [
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.009928700048476458,
+          "execution_total_seconds": 3.9370614000363275,
+          "ops_per_second": 63.49913669055129,
+          "time_per_op_seconds": {
+            "min": 0.007607199950143695,
+            "mean": 0.015724113203119488,
+            "max": 0.24114259995985776
+          }
+        },
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.02964550000615418,
+          "execution_total_seconds": 0.438924599904567,
+          "ops_per_second": 569.5739087177072,
+          "time_per_op_seconds": {
+            "min": 0.0013417999725788832,
+            "mean": 0.0017463415982201696,
+            "max": 0.03874550003092736
+          }
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "results": [
+        {
+          "scenario": "tigrbl",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.17057960003148764,
+          "execution_total_seconds": 0.4836048000724986,
+          "ops_per_second": 516.9510310123509,
+          "time_per_op_seconds": {
+            "min": 0.0013420999748632312,
+            "mean": 0.0019232076015323401,
+            "max": 0.0415385999949649
+          }
+        },
+        {
+          "scenario": "fastapi",
+          "transport_kind": "asgitransport",
+          "shared_runner": "httpx.ASGITransport",
+          "ops": 250,
+          "first_start_seconds": 0.012150200083851814,
+          "execution_total_seconds": 3.539814099902287,
+          "ops_per_second": 70.62517774786562,
+          "time_per_op_seconds": {
+            "min": 0.006545500014908612,
+            "mean": 0.014138217600993812,
+            "max": 0.23379920003935695
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 440.2554044803719,
+        "fastapi": 85.99016870867325
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 354.26523577169866,
+      "throughput_ratio_tigrbl_over_fastapi": 5.119834175135957
+    },
+    {
+      "step": 2,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 624.690465844382,
+        "fastapi": 73.03600628473691
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 551.654459559645,
+      "throughput_ratio_tigrbl_over_fastapi": 8.553184896350636
+    },
+    {
+      "step": 3,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 544.5740385245371,
+        "fastapi": 72.81087337817678
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 471.7631651463603,
+      "throughput_ratio_tigrbl_over_fastapi": 7.479295512581495
+    },
+    {
+      "step": 4,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 611.7113359436271,
+        "fastapi": 84.83766634734265
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 526.8736695962845,
+      "throughput_ratio_tigrbl_over_fastapi": 7.210374380633675
+    },
+    {
+      "step": 5,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 596.1506314750397,
+        "fastapi": 73.40025753380036
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 522.7503739412393,
+      "throughput_ratio_tigrbl_over_fastapi": 8.121914711273542
+    },
+    {
+      "step": 6,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 341.8777704941736,
+        "fastapi": 83.04891019392916
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 258.82886030024446,
+      "throughput_ratio_tigrbl_over_fastapi": 4.116583465043045
+    },
+    {
+      "step": 7,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 501.7917981269836,
+        "fastapi": 63.21634550284615
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 438.5754526241375,
+      "throughput_ratio_tigrbl_over_fastapi": 7.937690705395043
+    },
+    {
+      "step": 8,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 608.2109451740353,
+        "fastapi": 64.27833403172691
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 543.9326111423084,
+      "throughput_ratio_tigrbl_over_fastapi": 9.462145438832167
+    },
+    {
+      "step": 9,
+      "order": [
+        "fastapi",
+        "tigrbl"
+      ],
+      "ops_per_second": {
+        "tigrbl": 569.5739087177072,
+        "fastapi": 63.49913669055129
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 506.074772027156,
+      "throughput_ratio_tigrbl_over_fastapi": 8.9697898019212
+    },
+    {
+      "step": 10,
+      "order": [
+        "tigrbl",
+        "fastapi"
+      ],
+      "ops_per_second": {
+        "tigrbl": 516.9510310123509,
+        "fastapi": 70.62517774786562
+      },
+      "delta_ops_per_second_tigrbl_minus_fastapi": 446.32585326448526,
+      "throughput_ratio_tigrbl_over_fastapi": 7.319642194146177
+    }
+  ],
+  "summary": {
+    "transport_kind": "asgitransport",
+    "ops": 250,
+    "round_count": 10,
+    "step_count": 10,
+    "throughput_ratio_target": 1.25,
+    "ops_per_second": {
+      "tigrbl": {
+        "min": 341.8777704941736,
+        "max": 624.690465844382,
+        "mean": 535.5787329793209,
+        "stddev": 84.86059325176866,
+        "median": 557.0739736211221,
+        "iqr": 99.61426040096092,
+        "outliers": 1
+      },
+      "fastapi": {
+        "min": 63.21634550284615,
+        "max": 85.99016870867325,
+        "mean": 73.4742876419649,
+        "stddev": 8.21886089676732,
+        "median": 72.92343983145685,
+        "iqr": 14.771702068135369,
+        "outliers": 0
+      }
+    },
+    "delta_ops_per_second_tigrbl_minus_fastapi": 462.10444533735597,
+    "delta_ops_per_second_tigrbl_minus_fastapi_summary": {
+      "min": 258.82886030024446,
+      "max": 551.654459559645,
+      "mean": 462.1044453373559,
+      "stddev": 88.52544910302838,
+      "median": 488.9189685867581,
+      "iqr": 85.32979289829876,
+      "outliers": 1
+    },
+    "throughput_ratio_tigrbl_over_fastapi": 7.289335496373354
+  }
+}

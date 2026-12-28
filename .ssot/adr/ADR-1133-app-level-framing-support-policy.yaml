@@ -1,0 +1,106 @@
+schema_version: "0.8.0"
+kind: "adr"
+id: "adr:1133"
+number: 1133
+slug: "app-level-framing-support-policy"
+title: "App-Level Framing Support Policy"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "The contract and bridge taxonomy now separate canonical event identity from channel, family, exchange, direction, and app-level framing metadata. Tigrbl also has a dated framing matrix addendum that declares intended app-level framing support per protocol profile."
+supersedes: []
+superseded_by: []
+status_notes:
+  -
+    at: "2026-05-27T17:58:49Z"
+    note: "Created as Tigrbl policy for per-binding and per-lane app-level framing support."
+    status: "draft"
+  -
+    at: "2026-05-28T00:49:17Z"
+    note: "Updated app-level framing policy to use profile-local framing and exclude stdio from this slice."
+    status: "draft"
+  -
+    status: "draft"
+    note: "Updated by adr:1182: app-level framing matrix rows now require explicit stream initiator and carrier legality metadata for h11 h2 h3 and WebTransport distinctions."
+    at: "2026-06-17T10:09:25Z"
+  -
+    status: "draft"
+    note: "Updated framing policy to govern typed FramingSpec rows instead of protocol-owned framing strings."
+    at: "2026-06-24T00:00:00Z"
+  -
+    status: "draft"
+    note: "Added HTTP stream response JSON-RPC chunk-envelope framing policy."
+    at: "2026-06-24T00:00:00Z"
+  -
+    status: "draft"
+    note: "Removed WebTransport as an app-level framing token and made authoring framing typed-only."
+    at: "2026-06-25T00:00:00Z"
+references: []
+body: |-
+  ## Context
+  
+  The contract and bridge taxonomy now separate canonical event identity from channel, family, exchange, direction, and app-level framing metadata. Tigrbl also has a dated framing matrix addendum that declares intended app-level framing support per protocol profile.
+  
+  Without a dedicated policy, Tigrbl can accidentally infer app framing from protocol names, secure variants, WebTransport transport identity, or type-union tokens. That would overstate support and make runtime codecs hard to validate.
+  
+  ## Decision
+  
+  Tigrbl shall govern app-level framing as profile-local payload interpretation metadata represented by typed `FramingSpec` declarations.
+  
+  Each supported protocol/profile row must declare its framing set locally. Secure variants such as HTTPS, WSS, and secure WebTransport repeat their app-level framing policy locally; TLS, mTLS, ALPN, QUIC, and HTTP version facts remain scope metadata.
+  
+  The initial typed framing set is:
+  
+  - `JsonFramingSpec`
+  - `JsonRpcFramingSpec`
+  - `TextFramingSpec`
+  - `BytesFramingSpec`
+  - `BinaryFramingSpec`
+  - `NdjsonFramingSpec`
+  - `SseFramingSpec`
+  
+  Authoring `framing` values must be concrete typed `FramingSpec` declarations. String or literal framing tokens are invalid at the spec boundary and must not be accepted as canonical authoring input.
+  
+  Tigrbl shall use the following target framing policy:
+  
+  - `http.rest`: `json` required; `text`, `bytes`, and `binary` allowed for explicitly declared non-JSON endpoints.
+  - `https.rest`: `json` required; `text`, `bytes`, and `binary` allowed for explicitly declared non-JSON endpoints.
+  - `http.jsonrpc`: `jsonrpc` required and exclusive.
+  - `https.jsonrpc`: `jsonrpc` required and exclusive.
+  - `http.stream.request`: `bytes`, `binary`, `text`, `json`, and `ndjson`.
+  - `https.stream.request`: `bytes`, `binary`, `text`, `json`, and `ndjson`.
+  - `http.stream.response`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`.
+  - `https.stream.response`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`.
+  - `http.sse`: `sse` required and exclusive.
+  - `https.sse`: `sse` required and exclusive.
+  - `ws.message`: `text`, `bytes`, `binary`, `json`, `jsonrpc`, and `ndjson`, with JSON-RPC requiring explicit subprotocol or contract gating.
+  - `wss.message`: `text`, `bytes`, `binary`, `json`, `jsonrpc`, and `ndjson`, with JSON-RPC requiring explicit subprotocol or contract gating.
+  - `wt.session`: no app-level framing; session metadata only.
+  - `wts.session`: no app-level framing; session metadata only.
+  - `wt.bidi_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wts.bidi_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wt.unidi_client_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wts.unidi_client_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wt.unidi_server_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wts.unidi_server_stream`: `bytes`, `binary`, `text`, `json`, `jsonrpc`, and `ndjson`, with stream record-boundary rules required.
+  - `wt.datagram`: `bytes`, `binary`, `text`, `json`, and `jsonrpc`; `ndjson` is excluded by default.
+  - `wts.datagram`: `bytes`, `binary`, `text`, `json`, and `jsonrpc`; `ndjson` is excluded by default.
+  
+  `JsonRpcFramingSpec` means complete JSON-RPC message semantics. It must not be implied by `JsonFramingSpec`, `NdjsonFramingSpec`, or a generic stream carrier. For HTTP stream response profiles it means one complete JSON-RPC document per emitted response chunk, not the HTTP JSON-RPC request/response binding profile.
+  
+  `NdjsonFramingSpec` means newline-delimited JSON records and must not imply JSON-RPC semantics.
+  
+  `SseFramingSpec` is exclusive to the SSE profile.
+  
+  `webtransport` is transport identity only, not an app-level framing. App-level framing lives only inside the selected WebTransport lane profile when that lane carries application payloads.
+  
+  This slice does not add `StdioBindingSpec` or stdio framing policy.
+  
+  ## Consequences
+  
+  Binding specs, KernelPlan compilation, runtime codecs, docs projection, and support matrices can validate framing legality per profile row.
+  
+  Support claims must distinguish intended framing policy from implemented runtime support.
+  
+  Future framing additions require explicit governance rather than inference from existing transport, profile, or secure variants. A protocol binding may derive transport/session metadata from a framing spec only where the framing policy explicitly permits derivation, such as WebSocket JSON-RPC subprotocol selection.

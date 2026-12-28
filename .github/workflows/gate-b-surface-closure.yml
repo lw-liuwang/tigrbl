@@ -1,0 +1,50 @@
+name: Gate B Surface Closure
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      use_sad_lewin:
+        description: Use Sad Lewin after the caller verifies the pull request
+        type: boolean
+        default: false
+
+jobs:
+  gate-b-surface-closure:
+    runs-on: >-
+      ${{ ((github.event_name != 'pull_request' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'pull_request' && inputs.use_sad_lewin &&
+          github.event.pull_request.head.repo.full_name == github.repository)) &&
+        fromJSON('{"group":"tigrbl-trusted","labels":"sad-lewin"}') ||
+        'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.12"]' || '["3.11","3.12","3.13","3.14","3.15"]') }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: ./.github/actions/setup-ci
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Validate Gate B surface closure
+        run: uv run --no-sync python tools/ci/validate_gate_b_surface_closure.py
+
+      - name: Run Gate B surface tests
+        run: >-
+          uv run --no-sync python -m pytest --noconftest -q
+          pkgs/210_tests/tigrbl_tests/tests/i9n/test_mountable_openapi_uvicorn.py
+          pkgs/210_tests/tigrbl_tests/tests/i9n/test_mountable_swagger_uvicorn.py
+          pkgs/210_tests/tigrbl_tests/tests/i9n/test_mountable_openrpc_uvicorn.py
+          pkgs/210_tests/tigrbl_tests/tests/i9n/test_mountable_lens_uvicorn.py
+          pkgs/210_tests/tigrbl_tests/tests/unit/test_operator_surface_closure.py
+          pkgs/210_tests/tigrbl_tests/tests/unit/test_operator_surface_docs_parity.py
+          pkgs/210_tests/tigrbl_tests/tests/unit/test_cli_cmds.py
+          pkgs/210_tests/tigrbl_tests/tests/unit/test_cli_srv.py
+          tools/ci/tests/test_gate_b_surface_closure.py
+          -p no:cacheprovider

@@ -1,0 +1,36 @@
+schema_version: "0.1.0"
+kind: "spec"
+id: "spc:2037"
+number: 2037
+slug: "engine-session-plugin-capabilities"
+title: "Engine-session plugin capabilities"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define engine-session plugin capabilities that influence provider resolution and session construction."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  ## Intent
+  
+  Define engine-session plugin capabilities that influence provider resolution and session construction.
+  
+  ## Invariants
+  
+  - Engine plugins may advertise or resolve sync/async session-factory behavior.
+  - Session plugin capabilities include factory construction, provider acquisition, and `EngineSessionSpec` application.
+  - Plugin-provided session factories preserve the `EngineSessionBase` contract at public engine boundaries.
+  - Plugin capability resolution remains engine-owned and may affect runtime and DDL execution paths.
+  - Session capability extension does not bypass engine precedence rules.
+  - Capability metadata must distinguish DDL support mode, transaction behavior, async-native behavior, and read-only enforcement.
+  - DuckDB capability proof must distinguish SQLAlchemy-backed DDL support from native DuckDB session behavior.
+  
+  ## Traceability
+  
+  - ADRs: `adr:1015`, `adr:1055`
+  - Related features: `feat:engine-surface-plugin-resolution-001`, `feat:enginesessionbase-contract-001`, `feat:engine-extension-session-base-conformance-001`, `feat:tigrbl-engine-duckdb-plugin-registration-001`, `feat:tigrbl-engine-duckdb-engine-session-001`
+spec_kind: "local-policy"
+adr_ids: []

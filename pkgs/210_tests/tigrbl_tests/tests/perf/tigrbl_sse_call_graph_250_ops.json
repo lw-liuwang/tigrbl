@@ -1,0 +1,1591 @@
+{
+  "ops": 250,
+  "endpoint": "/events/items",
+  "elapsed_seconds": 0.777709899994079,
+  "call_graph": {
+    "top_functions": [
+      {
+        "function": "_read_stream_bytes (tigrbl_sse_perf_suite.py:95)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.001923,
+        "cumulative_time_seconds": 0.7771546
+      },
+      {
+        "function": "__aenter__ (contextlib.py:205)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0003504,
+        "cumulative_time_seconds": 0.7550463000000001
+      },
+      {
+        "function": "stream (_client.py:1587)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0007521,
+        "cumulative_time_seconds": 0.7545157
+      },
+      {
+        "function": "send (_client.py:1639)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0008619000000000001,
+        "cumulative_time_seconds": 0.6924779000000001
+      },
+      {
+        "function": "_send_handling_auth (_client.py:1690)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0013558,
+        "cumulative_time_seconds": 0.6898722
+      },
+      {
+        "function": "_send_handling_redirects (_client.py:1724)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0006107,
+        "cumulative_time_seconds": 0.6870108
+      },
+      {
+        "function": "_send_single_request (_client.py:1762)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0027228,
+        "cumulative_time_seconds": 0.6861239
+      },
+      {
+        "function": "handle_async_request (asgi.py:86)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0065241000000000006,
+        "cumulative_time_seconds": 0.651437
+      },
+      {
+        "function": "__call__ (_app.py:326)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0022923,
+        "cumulative_time_seconds": 0.6390331
+      },
+      {
+        "function": "invoke (_app.py:307)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0007826,
+        "cumulative_time_seconds": 0.6232269
+      },
+      {
+        "function": "invoke (runtime.py:185)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0016442000000000002,
+        "cumulative_time_seconds": 0.5990173000000001
+      },
+      {
+        "function": "invoke (packed.py:3802)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0013488,
+        "cumulative_time_seconds": 0.5839653
+      },
+      {
+        "function": "_execute_packed (packed.py:3504)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.005697600000000001,
+        "cumulative_time_seconds": 0.5665192
+      },
+      {
+        "function": "_runner (packed.py:3004)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.008142400000000001,
+        "cumulative_time_seconds": 0.49383130000000003
+      },
+      {
+        "function": "_shared_route_step (_route.py:496)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0004991,
+        "cumulative_time_seconds": 0.205742
+      },
+      {
+        "function": "_invoke_route_handler (_route.py:426)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0036545,
+        "cumulative_time_seconds": 0.20334970000000002
+      },
+      {
+        "function": "db_events (helper_sse_apps.py:114)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0005201,
+        "cumulative_time_seconds": 0.18078160000000001
+      },
+      {
+        "function": "__init__ (_event_stream_response.py:44)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0043353,
+        "cumulative_time_seconds": 0.18026150000000002
+      },
+      {
+        "function": "<built-in method builtins.getattr> (~:0)",
+        "primitive_calls": 56608,
+        "total_calls": 56608,
+        "total_time_seconds": 0.0272182,
+        "cumulative_time_seconds": 0.11936740000000001
+      },
+      {
+        "function": "_iter (helper_sse_apps.py:115)",
+        "primitive_calls": 6250,
+        "total_calls": 6250,
+        "total_time_seconds": 0.0092545,
+        "cumulative_time_seconds": 0.10601580000000001
+      },
+      {
+        "function": "__getattr__ (types.py:783)",
+        "primitive_calls": 26500,
+        "total_calls": 26500,
+        "total_time_seconds": 0.023052600000000003,
+        "cumulative_time_seconds": 0.08601170000000001
+      },
+      {
+        "function": "__call__ (handler_custom.py:60)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0005004,
+        "cumulative_time_seconds": 0.0685573
+      },
+      {
+        "function": "_encode_sse_event (_event_stream_response.py:12)",
+        "primitive_calls": 6000,
+        "total_calls": 6000,
+        "total_time_seconds": 0.0185428,
+        "cumulative_time_seconds": 0.06381
+      },
+      {
+        "function": "<method 'execute' of 'sqlite3.Connection' objects> (~:0)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.06373000000000001,
+        "cumulative_time_seconds": 0.06373000000000001
+      },
+      {
+        "function": "promote (types.py:287)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0048147,
+        "cumulative_time_seconds": 0.0634566
+      },
+      {
+        "function": "build_request (_client.py:320)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0017116000000000002,
+        "cumulative_time_seconds": 0.061139500000000006
+      },
+      {
+        "function": "_lazy_bag_value (types.py:755)",
+        "primitive_calls": 17000,
+        "total_calls": 17000,
+        "total_time_seconds": 0.0124013,
+        "cumulative_time_seconds": 0.058210300000000006
+      },
+      {
+        "function": "_run (asgi_send.py:349)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.002467,
+        "cumulative_time_seconds": 0.0575181
+      },
+      {
+        "function": "<built-in method builtins.isinstance> (~:0)",
+        "primitive_calls": 178145,
+        "total_calls": 181171,
+        "total_time_seconds": 0.03159,
+        "cumulative_time_seconds": 0.0534118
+      },
+      {
+        "function": "__getattribute__ (types.py:273)",
+        "primitive_calls": 96750,
+        "total_calls": 96750,
+        "total_time_seconds": 0.051592900000000004,
+        "cumulative_time_seconds": 0.051592900000000004
+      },
+      {
+        "function": "_merge_url (_client.py:371)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0009929000000000001,
+        "cumulative_time_seconds": 0.04105
+      },
+      {
+        "function": "__init__ (_urls.py:77)",
+        "primitive_calls": 750,
+        "total_calls": 750,
+        "total_time_seconds": 0.0019420000000000001,
+        "cumulative_time_seconds": 0.039245
+      },
+      {
+        "function": "_hot_ctx (types.py:748)",
+        "primitive_calls": 17000,
+        "total_calls": 17000,
+        "total_time_seconds": 0.0160471,
+        "cumulative_time_seconds": 0.0378317
+      },
+      {
+        "function": "urlparse (_urlparse.py:152)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0072306,
+        "cumulative_time_seconds": 0.035499100000000006
+      },
+      {
+        "function": "_send_response_like (asgi_send.py:296)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0086567,
+        "cumulative_time_seconds": 0.0352043
+      },
+      {
+        "function": "<built-in method _sqlite3.connect> (~:0)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0249084,
+        "cumulative_time_seconds": 0.0329288
+      },
+      {
+        "function": "<built-in method builtins.hasattr> (~:0)",
+        "primitive_calls": 11907,
+        "total_calls": 11907,
+        "total_time_seconds": 0.006331300000000001,
+        "cumulative_time_seconds": 0.032875600000000005
+      },
+      {
+        "function": "dumps (__init__.py:183)",
+        "primitive_calls": 6000,
+        "total_calls": 6000,
+        "total_time_seconds": 0.0082792,
+        "cumulative_time_seconds": 0.0321725
+      },
+      {
+        "function": "get (types.py:609)",
+        "primitive_calls": 23000,
+        "total_calls": 23000,
+        "total_time_seconds": 0.0138083,
+        "cumulative_time_seconds": 0.027874700000000002
+      },
+      {
+        "function": "extract_cookies (_models.py:1035)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0006973000000000001,
+        "cumulative_time_seconds": 0.0269806
+      },
+      {
+        "function": "copy_with (_urls.py:343)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0003684,
+        "cumulative_time_seconds": 0.0244807
+      },
+      {
+        "function": "<method 'get' of 'dict' objects> (~:0)",
+        "primitive_calls": 109251,
+        "total_calls": 109251,
+        "total_time_seconds": 0.0236121,
+        "cumulative_time_seconds": 0.0236121
+      },
+      {
+        "function": "_ensure_hot_ctx (packed.py:1817)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0037354000000000003,
+        "cumulative_time_seconds": 0.0235491
+      },
+      {
+        "function": "compile (runtime.py:161)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0006796,
+        "cumulative_time_seconds": 0.023069700000000002
+      },
+      {
+        "function": "copy_with (_urlparse.py:125)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0008144000000000001,
+        "cumulative_time_seconds": 0.0227073
+      },
+      {
+        "function": "__setattr__ (types.py:878)",
+        "primitive_calls": 6750,
+        "total_calls": 6750,
+        "total_time_seconds": 0.0067149,
+        "cumulative_time_seconds": 0.022143000000000003
+      },
+      {
+        "function": "encode (encoder.py:183)",
+        "primitive_calls": 6000,
+        "total_calls": 6000,
+        "total_time_seconds": 0.0070464,
+        "cumulative_time_seconds": 0.0220918
+      },
+      {
+        "function": "kernel_plan (core.py:132)",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time_seconds": 1.3800000000000002e-05,
+        "cumulative_time_seconds": 0.0218846
+      },
+      {
+        "function": "_compile_plan (_compile.py:31)",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time_seconds": 7.230000000000001e-05,
+        "cumulative_time_seconds": 0.0215211
+      },
+      {
+        "function": "__init__ (_models.py:1183)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0015348,
+        "cumulative_time_seconds": 0.0179545
+      },
+      {
+        "function": "aiter_bytes (_models.py:916)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0023004,
+        "cumulative_time_seconds": 0.017616100000000003
+      },
+      {
+        "function": "signature (inspect.py:3339)",
+        "primitive_calls": 471,
+        "total_calls": 471,
+        "total_time_seconds": 0.0003973,
+        "cumulative_time_seconds": 0.0153714
+      },
+      {
+        "function": "__init__ (_models.py:311)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0014549,
+        "cumulative_time_seconds": 0.0151491
+      },
+      {
+        "function": "from_callable (inspect.py:3077)",
+        "primitive_calls": 471,
+        "total_calls": 471,
+        "total_time_seconds": 0.00046090000000000004,
+        "cumulative_time_seconds": 0.0149741
+      },
+      {
+        "function": "_run (dump.py:25)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0009774,
+        "cumulative_time_seconds": 0.0147101
+      },
+      {
+        "function": "_signature_from_callable (inspect.py:2497)",
+        "primitive_calls": 471,
+        "total_calls": 563,
+        "total_time_seconds": 0.0031361,
+        "cumulative_time_seconds": 0.0145132
+      },
+      {
+        "function": "_prime_exact_route_program (packed.py:2467)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0014939,
+        "cumulative_time_seconds": 0.0141493
+      },
+      {
+        "function": "is_response_like (protocols.py:33)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.00029390000000000004,
+        "cumulative_time_seconds": 0.013814900000000001
+      },
+      {
+        "function": "ensure (types.py:915)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0019837,
+        "cumulative_time_seconds": 0.0136416
+      },
+      {
+        "function": "_sync_hot_from_temp (packed.py:1734)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0021937000000000003,
+        "cumulative_time_seconds": 0.0131143
+      },
+      {
+        "function": "_prepare_compiled_input (packed.py:1109)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0014178,
+        "cumulative_time_seconds": 0.012456100000000001
+      },
+      {
+        "function": "from_scope (_request.py:250)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0004536,
+        "cumulative_time_seconds": 0.012324000000000002
+      },
+      {
+        "function": "send (asgi.py:135)",
+        "primitive_calls": 6500,
+        "total_calls": 6500,
+        "total_time_seconds": 0.0075427,
+        "cumulative_time_seconds": 0.012277600000000001
+      },
+      {
+        "function": "prepare_channel_context (asgi.py:193)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0022899,
+        "cumulative_time_seconds": 0.0121419
+      },
+      {
+        "function": "get (types.py:465)",
+        "primitive_calls": 6000,
+        "total_calls": 6000,
+        "total_time_seconds": 0.0038424,
+        "cumulative_time_seconds": 0.012021
+      },
+      {
+        "function": "_lazy_value (types.py:437)",
+        "primitive_calls": 7500,
+        "total_calls": 7500,
+        "total_time_seconds": 0.0041669,
+        "cumulative_time_seconds": 0.011937600000000001
+      },
+      {
+        "function": "__init__ (_request.py:175)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0007593000000000001,
+        "cumulative_time_seconds": 0.011870400000000001
+      },
+      {
+        "function": "<built-in method builtins.any> (~:0)",
+        "primitive_calls": 1278,
+        "total_calls": 1278,
+        "total_time_seconds": 0.0023188,
+        "cumulative_time_seconds": 0.0117874
+      },
+      {
+        "function": "iterencode (encoder.py:205)",
+        "primitive_calls": 6000,
+        "total_calls": 6000,
+        "total_time_seconds": 0.0117753,
+        "cumulative_time_seconds": 0.0117753
+      },
+      {
+        "function": "_hot_ctx (types.py:522)",
+        "primitive_calls": 13250,
+        "total_calls": 13250,
+        "total_time_seconds": 0.006956800000000001,
+        "cumulative_time_seconds": 0.0116121
+      },
+      {
+        "function": "__instancecheck__ (typing.py:1899)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0011225,
+        "cumulative_time_seconds": 0.0113985
+      },
+      {
+        "function": "_init_from_scope (_request.py:225)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.0022831,
+        "cumulative_time_seconds": 0.0110764
+      },
+      {
+        "function": "aiter_raw (_models.py:971)",
+        "primitive_calls": 500,
+        "total_calls": 500,
+        "total_time_seconds": 0.0019955000000000003,
+        "cumulative_time_seconds": 0.0109981
+      },
+      {
+        "function": "__contains__ (types.py:502)",
+        "primitive_calls": 5250,
+        "total_calls": 5250,
+        "total_time_seconds": 0.0036283,
+        "cumulative_time_seconds": 0.0108217
+      },
+      {
+        "function": "_run (handler_persistence.py:16)",
+        "primitive_calls": 250,
+        "total_calls": 250,
+        "total_time_seconds": 0.00079,
+        "cumulative_time_seconds": 0.010565000000000001
+      }
+    ],
+    "edges": [
+      {
+        "caller": "_read_stream_bytes (tigrbl_sse_perf_suite.py:95)",
+        "callee": "__aenter__ (contextlib.py:205)",
+        "call_count": 250,
+        "total_time_seconds": 0.0003504,
+        "cumulative_time_seconds": 0.7550463000000001
+      },
+      {
+        "caller": "__aenter__ (contextlib.py:205)",
+        "callee": "stream (_client.py:1587)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005829,
+        "cumulative_time_seconds": 0.7542003
+      },
+      {
+        "caller": "stream (_client.py:1587)",
+        "callee": "send (_client.py:1639)",
+        "call_count": 250,
+        "total_time_seconds": 0.0008619000000000001,
+        "cumulative_time_seconds": 0.6924779000000001
+      },
+      {
+        "caller": "send (_client.py:1639)",
+        "callee": "_send_handling_auth (_client.py:1690)",
+        "call_count": 250,
+        "total_time_seconds": 0.0013558,
+        "cumulative_time_seconds": 0.6898722
+      },
+      {
+        "caller": "_send_handling_auth (_client.py:1690)",
+        "callee": "_send_handling_redirects (_client.py:1724)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006107,
+        "cumulative_time_seconds": 0.6870108
+      },
+      {
+        "caller": "_send_handling_redirects (_client.py:1724)",
+        "callee": "_send_single_request (_client.py:1762)",
+        "call_count": 250,
+        "total_time_seconds": 0.0027228,
+        "cumulative_time_seconds": 0.6861239
+      },
+      {
+        "caller": "_send_single_request (_client.py:1762)",
+        "callee": "handle_async_request (asgi.py:86)",
+        "call_count": 250,
+        "total_time_seconds": 0.0065241000000000006,
+        "cumulative_time_seconds": 0.651437
+      },
+      {
+        "caller": "handle_async_request (asgi.py:86)",
+        "callee": "__call__ (_app.py:326)",
+        "call_count": 250,
+        "total_time_seconds": 0.0022923,
+        "cumulative_time_seconds": 0.6390331
+      },
+      {
+        "caller": "__call__ (_app.py:326)",
+        "callee": "invoke (_app.py:307)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007826,
+        "cumulative_time_seconds": 0.6232269
+      },
+      {
+        "caller": "invoke (_app.py:307)",
+        "callee": "invoke (runtime.py:185)",
+        "call_count": 250,
+        "total_time_seconds": 0.0016442000000000002,
+        "cumulative_time_seconds": 0.5990173000000001
+      },
+      {
+        "caller": "invoke (runtime.py:185)",
+        "callee": "invoke (packed.py:3802)",
+        "call_count": 250,
+        "total_time_seconds": 0.0013488,
+        "cumulative_time_seconds": 0.5839653
+      },
+      {
+        "caller": "invoke (packed.py:3802)",
+        "callee": "_execute_packed (packed.py:3504)",
+        "call_count": 250,
+        "total_time_seconds": 0.005697600000000001,
+        "cumulative_time_seconds": 0.5665192
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "_runner (packed.py:3004)",
+        "call_count": 250,
+        "total_time_seconds": 0.008142400000000001,
+        "cumulative_time_seconds": 0.49383130000000003
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_shared_route_step (_route.py:496)",
+        "call_count": 250,
+        "total_time_seconds": 0.0004991,
+        "cumulative_time_seconds": 0.205742
+      },
+      {
+        "caller": "_shared_route_step (_route.py:496)",
+        "callee": "_invoke_route_handler (_route.py:426)",
+        "call_count": 250,
+        "total_time_seconds": 0.0036545,
+        "cumulative_time_seconds": 0.20334970000000002
+      },
+      {
+        "caller": "_invoke_route_handler (_route.py:426)",
+        "callee": "db_events (helper_sse_apps.py:114)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005201,
+        "cumulative_time_seconds": 0.18078160000000001
+      },
+      {
+        "caller": "db_events (helper_sse_apps.py:114)",
+        "callee": "__init__ (_event_stream_response.py:44)",
+        "call_count": 250,
+        "total_time_seconds": 0.0043353,
+        "cumulative_time_seconds": 0.18026150000000002
+      },
+      {
+        "caller": "__init__ (_event_stream_response.py:44)",
+        "callee": "_iter (helper_sse_apps.py:115)",
+        "call_count": 6250,
+        "total_time_seconds": 0.0092545,
+        "cumulative_time_seconds": 0.10601580000000001
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "__call__ (handler_custom.py:60)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005004,
+        "cumulative_time_seconds": 0.0685573
+      },
+      {
+        "caller": "<built-in method builtins.getattr> (~:0)",
+        "callee": "__getattr__ (types.py:783)",
+        "call_count": 20250,
+        "total_time_seconds": 0.0176982,
+        "cumulative_time_seconds": 0.0649869
+      },
+      {
+        "caller": "__init__ (_event_stream_response.py:44)",
+        "callee": "_encode_sse_event (_event_stream_response.py:12)",
+        "call_count": 6000,
+        "total_time_seconds": 0.0185428,
+        "cumulative_time_seconds": 0.06381
+      },
+      {
+        "caller": "_iter (helper_sse_apps.py:115)",
+        "callee": "<method 'execute' of 'sqlite3.Connection' objects> (~:0)",
+        "call_count": 250,
+        "total_time_seconds": 0.06373000000000001,
+        "cumulative_time_seconds": 0.06373000000000001
+      },
+      {
+        "caller": "__call__ (handler_custom.py:60)",
+        "callee": "promote (types.py:287)",
+        "call_count": 250,
+        "total_time_seconds": 0.0048147,
+        "cumulative_time_seconds": 0.0634566
+      },
+      {
+        "caller": "stream (_client.py:1587)",
+        "callee": "build_request (_client.py:320)",
+        "call_count": 250,
+        "total_time_seconds": 0.0017116000000000002,
+        "cumulative_time_seconds": 0.061139500000000006
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (asgi_send.py:349)",
+        "call_count": 250,
+        "total_time_seconds": 0.002467,
+        "cumulative_time_seconds": 0.0575181
+      },
+      {
+        "caller": "__getattr__ (types.py:783)",
+        "callee": "_lazy_bag_value (types.py:755)",
+        "call_count": 16000,
+        "total_time_seconds": 0.011631,
+        "cumulative_time_seconds": 0.0548661
+      },
+      {
+        "caller": "build_request (_client.py:320)",
+        "callee": "_merge_url (_client.py:371)",
+        "call_count": 250,
+        "total_time_seconds": 0.0009929000000000001,
+        "cumulative_time_seconds": 0.04105
+      },
+      {
+        "caller": "_lazy_bag_value (types.py:755)",
+        "callee": "_hot_ctx (types.py:748)",
+        "call_count": 17000,
+        "total_time_seconds": 0.0160471,
+        "cumulative_time_seconds": 0.0378317
+      },
+      {
+        "caller": "_run (asgi_send.py:349)",
+        "callee": "_send_response_like (asgi_send.py:296)",
+        "call_count": 250,
+        "total_time_seconds": 0.0086567,
+        "cumulative_time_seconds": 0.0352043
+      },
+      {
+        "caller": "_iter (helper_sse_apps.py:115)",
+        "callee": "<built-in method _sqlite3.connect> (~:0)",
+        "call_count": 250,
+        "total_time_seconds": 0.0249084,
+        "cumulative_time_seconds": 0.0329288
+      },
+      {
+        "caller": "_encode_sse_event (_event_stream_response.py:12)",
+        "callee": "dumps (__init__.py:183)",
+        "call_count": 6000,
+        "total_time_seconds": 0.0082792,
+        "cumulative_time_seconds": 0.0321725
+      },
+      {
+        "caller": "promote (types.py:287)",
+        "callee": "<built-in method builtins.hasattr> (~:0)",
+        "call_count": 7000,
+        "total_time_seconds": 0.0045186,
+        "cumulative_time_seconds": 0.028163800000000003
+      },
+      {
+        "caller": "_send_single_request (_client.py:1762)",
+        "callee": "extract_cookies (_models.py:1035)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006973000000000001,
+        "cumulative_time_seconds": 0.0269806
+      },
+      {
+        "caller": "promote (types.py:287)",
+        "callee": "<built-in method builtins.getattr> (~:0)",
+        "call_count": 7000,
+        "total_time_seconds": 0.0043111,
+        "cumulative_time_seconds": 0.026831
+      },
+      {
+        "caller": "_merge_url (_client.py:371)",
+        "callee": "copy_with (_urls.py:343)",
+        "call_count": 250,
+        "total_time_seconds": 0.0003684,
+        "cumulative_time_seconds": 0.0244807
+      },
+      {
+        "caller": "<built-in method builtins.getattr> (~:0)",
+        "callee": "__getattribute__ (types.py:273)",
+        "call_count": 31250,
+        "total_time_seconds": 0.0241501,
+        "cumulative_time_seconds": 0.0241501
+      },
+      {
+        "caller": "copy_with (_urls.py:343)",
+        "callee": "__init__ (_urls.py:77)",
+        "call_count": 250,
+        "total_time_seconds": 0.0010977,
+        "cumulative_time_seconds": 0.024112300000000003
+      },
+      {
+        "caller": "invoke (_app.py:307)",
+        "callee": "compile (runtime.py:161)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006796,
+        "cumulative_time_seconds": 0.023069700000000002
+      },
+      {
+        "caller": "__init__ (_urls.py:77)",
+        "callee": "copy_with (_urlparse.py:125)",
+        "call_count": 500,
+        "total_time_seconds": 0.0008144000000000001,
+        "cumulative_time_seconds": 0.0227073
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "_ensure_hot_ctx (packed.py:1817)",
+        "call_count": 250,
+        "total_time_seconds": 0.0034374,
+        "cumulative_time_seconds": 0.0227049
+      },
+      {
+        "caller": "dumps (__init__.py:183)",
+        "callee": "encode (encoder.py:183)",
+        "call_count": 6000,
+        "total_time_seconds": 0.0070464,
+        "cumulative_time_seconds": 0.0220918
+      },
+      {
+        "caller": "compile (runtime.py:161)",
+        "callee": "kernel_plan (core.py:132)",
+        "call_count": 1,
+        "total_time_seconds": 1.3800000000000002e-05,
+        "cumulative_time_seconds": 0.0218846
+      },
+      {
+        "caller": "kernel_plan (core.py:132)",
+        "callee": "_compile_plan (_compile.py:31)",
+        "call_count": 1,
+        "total_time_seconds": 7.230000000000001e-05,
+        "cumulative_time_seconds": 0.0215211
+      },
+      {
+        "caller": "copy_with (_urlparse.py:125)",
+        "callee": "urlparse (_urlparse.py:152)",
+        "call_count": 250,
+        "total_time_seconds": 0.004195,
+        "cumulative_time_seconds": 0.021408200000000002
+      },
+      {
+        "caller": "<built-in method builtins.hasattr> (~:0)",
+        "callee": "__getattr__ (types.py:783)",
+        "call_count": 5750,
+        "total_time_seconds": 0.005004000000000001,
+        "cumulative_time_seconds": 0.020563500000000002
+      },
+      {
+        "caller": "extract_cookies (_models.py:1035)",
+        "callee": "__init__ (_models.py:1183)",
+        "call_count": 250,
+        "total_time_seconds": 0.0015348,
+        "cumulative_time_seconds": 0.0179545
+      },
+      {
+        "caller": "_read_stream_bytes (tigrbl_sse_perf_suite.py:95)",
+        "callee": "aiter_bytes (_models.py:916)",
+        "call_count": 500,
+        "total_time_seconds": 0.0023004,
+        "cumulative_time_seconds": 0.017616100000000003
+      },
+      {
+        "caller": "_hot_ctx (types.py:748)",
+        "callee": "get (types.py:609)",
+        "call_count": 17000,
+        "total_time_seconds": 0.009823,
+        "cumulative_time_seconds": 0.0170493
+      },
+      {
+        "caller": "build_request (_client.py:320)",
+        "callee": "__init__ (_models.py:311)",
+        "call_count": 250,
+        "total_time_seconds": 0.0014549,
+        "cumulative_time_seconds": 0.0151491
+      },
+      {
+        "caller": "signature (inspect.py:3339)",
+        "callee": "from_callable (inspect.py:3077)",
+        "call_count": 471,
+        "total_time_seconds": 0.00046090000000000004,
+        "cumulative_time_seconds": 0.0149741
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (dump.py:25)",
+        "call_count": 250,
+        "total_time_seconds": 0.0009774,
+        "cumulative_time_seconds": 0.0147101
+      },
+      {
+        "caller": "_merge_url (_client.py:371)",
+        "callee": "__init__ (_urls.py:77)",
+        "call_count": 250,
+        "total_time_seconds": 0.0004774,
+        "cumulative_time_seconds": 0.0146181
+      },
+      {
+        "caller": "from_callable (inspect.py:3077)",
+        "callee": "_signature_from_callable (inspect.py:2497)",
+        "call_count": 471,
+        "total_time_seconds": 0.0028402,
+        "cumulative_time_seconds": 0.0145132
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "_prime_exact_route_program (packed.py:2467)",
+        "call_count": 250,
+        "total_time_seconds": 0.0014939,
+        "cumulative_time_seconds": 0.0141493
+      },
+      {
+        "caller": "__init__ (_urls.py:77)",
+        "callee": "urlparse (_urlparse.py:152)",
+        "call_count": 250,
+        "total_time_seconds": 0.0030356000000000003,
+        "cumulative_time_seconds": 0.014090900000000002
+      },
+      {
+        "caller": "_run (asgi_send.py:349)",
+        "callee": "is_response_like (protocols.py:33)",
+        "call_count": 250,
+        "total_time_seconds": 0.00029390000000000004,
+        "cumulative_time_seconds": 0.013814900000000001
+      },
+      {
+        "caller": "invoke (packed.py:3802)",
+        "callee": "ensure (types.py:915)",
+        "call_count": 250,
+        "total_time_seconds": 0.0019837,
+        "cumulative_time_seconds": 0.0136416
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "<built-in method builtins.getattr> (~:0)",
+        "call_count": 2000,
+        "total_time_seconds": 0.0016714000000000002,
+        "cumulative_time_seconds": 0.0132867
+      },
+      {
+        "caller": "_ensure_hot_ctx (packed.py:1817)",
+        "callee": "_sync_hot_from_temp (packed.py:1734)",
+        "call_count": 250,
+        "total_time_seconds": 0.0021937000000000003,
+        "cumulative_time_seconds": 0.0131143
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_prepare_compiled_input (packed.py:1109)",
+        "call_count": 250,
+        "total_time_seconds": 0.0014178,
+        "cumulative_time_seconds": 0.012456100000000001
+      },
+      {
+        "caller": "__call__ (_app.py:326)",
+        "callee": "from_scope (_request.py:250)",
+        "call_count": 250,
+        "total_time_seconds": 0.0004536,
+        "cumulative_time_seconds": 0.012324000000000002
+      },
+      {
+        "caller": "_send_response_like (asgi_send.py:296)",
+        "callee": "send (asgi.py:135)",
+        "call_count": 6500,
+        "total_time_seconds": 0.0075427,
+        "cumulative_time_seconds": 0.012277600000000001
+      },
+      {
+        "caller": "invoke (runtime.py:185)",
+        "callee": "prepare_channel_context (asgi.py:193)",
+        "call_count": 250,
+        "total_time_seconds": 0.0022899,
+        "cumulative_time_seconds": 0.0121419
+      },
+      {
+        "caller": "from_scope (_request.py:250)",
+        "callee": "__init__ (_request.py:175)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007593000000000001,
+        "cumulative_time_seconds": 0.011870400000000001
+      },
+      {
+        "caller": "encode (encoder.py:183)",
+        "callee": "iterencode (encoder.py:205)",
+        "call_count": 6000,
+        "total_time_seconds": 0.0117753,
+        "cumulative_time_seconds": 0.0117753
+      },
+      {
+        "caller": "is_response_like (protocols.py:33)",
+        "callee": "<built-in method builtins.isinstance> (~:0)",
+        "call_count": 500,
+        "total_time_seconds": 0.000253,
+        "cumulative_time_seconds": 0.0116515
+      },
+      {
+        "caller": "urlparse (_urlparse.py:152)",
+        "callee": "<built-in method builtins.any> (~:0)",
+        "call_count": 1250,
+        "total_time_seconds": 0.0022904,
+        "cumulative_time_seconds": 0.01144
+      },
+      {
+        "caller": "<built-in method builtins.isinstance> (~:0)",
+        "callee": "__instancecheck__ (typing.py:1899)",
+        "call_count": 250,
+        "total_time_seconds": 0.0011225,
+        "cumulative_time_seconds": 0.0113985
+      },
+      {
+        "caller": "__init__ (_request.py:175)",
+        "callee": "_init_from_scope (_request.py:225)",
+        "call_count": 250,
+        "total_time_seconds": 0.0022831,
+        "cumulative_time_seconds": 0.0110764
+      },
+      {
+        "caller": "aiter_bytes (_models.py:916)",
+        "callee": "aiter_raw (_models.py:971)",
+        "call_count": 500,
+        "total_time_seconds": 0.0019955000000000003,
+        "cumulative_time_seconds": 0.0109981
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (handler_persistence.py:16)",
+        "call_count": 250,
+        "total_time_seconds": 0.00079,
+        "cumulative_time_seconds": 0.010565000000000001
+      },
+      {
+        "caller": "__instancecheck__ (typing.py:1899)",
+        "callee": "getattr_static (inspect.py:1841)",
+        "call_count": 750,
+        "total_time_seconds": 0.0014033000000000001,
+        "cumulative_time_seconds": 0.0098794
+      },
+      {
+        "caller": "_compile_plan (_compile.py:31)",
+        "callee": "_pack_kernel_plan (_build.py:748)",
+        "call_count": 1,
+        "total_time_seconds": 0.0007260000000000001,
+        "cumulative_time_seconds": 0.009640600000000001
+      },
+      {
+        "caller": "_send_response_like (asgi_send.py:296)",
+        "callee": "_iter (_streaming_response.py:31)",
+        "call_count": 6250,
+        "total_time_seconds": 0.0053452000000000005,
+        "cumulative_time_seconds": 0.0094065
+      },
+      {
+        "caller": "_prepare_compiled_input (packed.py:1109)",
+        "callee": "_ensure_hot_request (packed.py:782)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007826,
+        "cumulative_time_seconds": 0.0093675
+      },
+      {
+        "caller": "_run (dump.py:25)",
+        "callee": "_sync_transport_response_from_ctx (dump.py:138)",
+        "call_count": 250,
+        "total_time_seconds": 0.0012402000000000001,
+        "cumulative_time_seconds": 0.008980100000000001
+      },
+      {
+        "caller": "_sync_hot_from_temp (packed.py:1734)",
+        "callee": "__contains__ (types.py:502)",
+        "call_count": 4250,
+        "total_time_seconds": 0.0030014,
+        "cumulative_time_seconds": 0.008966700000000001
+      },
+      {
+        "caller": "_signature_from_callable (inspect.py:2497)",
+        "callee": "_signature_from_function (inspect.py:2393)",
+        "call_count": 471,
+        "total_time_seconds": 0.0030748000000000004,
+        "cumulative_time_seconds": 0.0086283
+      },
+      {
+        "caller": "_prime_exact_route_program (packed.py:2467)",
+        "callee": "_resolve_program_id_from_exact_route (packed.py:2236)",
+        "call_count": 250,
+        "total_time_seconds": 0.0019157000000000002,
+        "cumulative_time_seconds": 0.0085564
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (http_finalize.py:14)",
+        "call_count": 250,
+        "total_time_seconds": 0.0011664000000000002,
+        "cumulative_time_seconds": 0.0083627
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "_acquire (packed.py:3313)",
+        "call_count": 250,
+        "total_time_seconds": 0.00020240000000000001,
+        "cumulative_time_seconds": 0.0082695
+      },
+      {
+        "caller": "extract_cookies (_models.py:1035)",
+        "callee": "extract_cookies (cookiejar.py:1680)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007993000000000001,
+        "cumulative_time_seconds": 0.008226
+      },
+      {
+        "caller": "prepare_channel_context (asgi.py:193)",
+        "callee": "build_asgi_channel (asgi.py:88)",
+        "call_count": 250,
+        "total_time_seconds": 0.0023772000000000003,
+        "cumulative_time_seconds": 0.008168700000000001
+      },
+      {
+        "caller": "_compile_plan (_compile.py:31)",
+        "callee": "_build_op (_build.py:188)",
+        "call_count": 1,
+        "total_time_seconds": 2.4200000000000002e-05,
+        "cumulative_time_seconds": 0.008096800000000001
+      },
+      {
+        "caller": "__init__ (_models.py:1183)",
+        "callee": "__init__ (request.py:315)",
+        "call_count": 250,
+        "total_time_seconds": 0.0010884,
+        "cumulative_time_seconds": 0.008071
+      },
+      {
+        "caller": "_acquire (packed.py:3313)",
+        "callee": "_acquire_via_owner (packed.py:3282)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006077000000000001,
+        "cumulative_time_seconds": 0.0080671
+      },
+      {
+        "caller": "urlparse (_urlparse.py:152)",
+        "callee": "quote (_urlparse.py:452)",
+        "call_count": 1000,
+        "total_time_seconds": 0.0020805000000000003,
+        "cumulative_time_seconds": 0.0080189
+      },
+      {
+        "caller": "__init__ (_models.py:311)",
+        "callee": "_prepare (_models.py:375)",
+        "call_count": 250,
+        "total_time_seconds": 0.001219,
+        "cumulative_time_seconds": 0.0079999
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (collect_in.py:18)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005859,
+        "cumulative_time_seconds": 0.0078229
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (to_transport_response.py:182)",
+        "call_count": 250,
+        "total_time_seconds": 0.00045470000000000005,
+        "cumulative_time_seconds": 0.0074523
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (out_dump.py:14)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005581000000000001,
+        "cumulative_time_seconds": 0.0072884000000000004
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (headers_apply.py:14)",
+        "call_count": 250,
+        "total_time_seconds": 0.0012789000000000001,
+        "cumulative_time_seconds": 0.0071444
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (build_out.py:18)",
+        "call_count": 250,
+        "total_time_seconds": 0.0010476,
+        "cumulative_time_seconds": 0.007002
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (collect_out.py:18)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005700000000000001,
+        "cumulative_time_seconds": 0.0069836
+      },
+      {
+        "caller": "_wrap_atom (atoms.py:175)",
+        "callee": "_use_two_args_for (atoms.py:130)",
+        "call_count": 160,
+        "total_time_seconds": 0.00041190000000000004,
+        "cumulative_time_seconds": 0.0069429
+      },
+      {
+        "caller": "__setattr__ (types.py:878)",
+        "callee": "_set_field_value (types.py:740)",
+        "call_count": 4000,
+        "total_time_seconds": 0.0042141,
+        "cumulative_time_seconds": 0.006942500000000001
+      },
+      {
+        "caller": "_run (handler_persistence.py:16)",
+        "callee": "db (_oltp_context.py:125)",
+        "call_count": 250,
+        "total_time_seconds": 0.0002616,
+        "cumulative_time_seconds": 0.0068187000000000005
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "__setattr__ (types.py:878)",
+        "call_count": 2000,
+        "total_time_seconds": 0.0019635,
+        "cumulative_time_seconds": 0.0067218
+      },
+      {
+        "caller": "_invoke_route_handler (_route.py:426)",
+        "callee": "signature (inspect.py:3339)",
+        "call_count": 250,
+        "total_time_seconds": 0.0002567,
+        "cumulative_time_seconds": 0.0066633000000000005
+      },
+      {
+        "caller": "db (_oltp_context.py:125)",
+        "callee": "_ctx_get (_oltp_context.py:18)",
+        "call_count": 500,
+        "total_time_seconds": 0.0005996,
+        "cumulative_time_seconds": 0.006557100000000001
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (envelope_apply.py:50)",
+        "call_count": 250,
+        "total_time_seconds": 0.0008698,
+        "cumulative_time_seconds": 0.0065185
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (result_normalize.py:14)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006968,
+        "cumulative_time_seconds": 0.0064704
+      },
+      {
+        "caller": "_lazy_value (types.py:437)",
+        "callee": "_hot_ctx (types.py:522)",
+        "call_count": 7500,
+        "total_time_seconds": 0.0038166000000000003,
+        "cumulative_time_seconds": 0.0064026000000000005
+      },
+      {
+        "caller": "_use_two_args_for (atoms.py:130)",
+        "callee": "signature (inspect.py:3339)",
+        "call_count": 160,
+        "total_time_seconds": 0.00010240000000000001,
+        "cumulative_time_seconds": 0.006398
+      },
+      {
+        "caller": "_init_from_scope (_request.py:225)",
+        "callee": "__post_init__ (_request.py:261)",
+        "call_count": 250,
+        "total_time_seconds": 0.0002855,
+        "cumulative_time_seconds": 0.0063712000000000005
+      },
+      {
+        "caller": "get (types.py:465)",
+        "callee": "_lazy_value (types.py:437)",
+        "call_count": 3250,
+        "total_time_seconds": 0.0023699000000000003,
+        "cumulative_time_seconds": 0.006358000000000001
+      },
+      {
+        "caller": "__init__ (<string>:2)",
+        "callee": "__setattr__ (types.py:878)",
+        "call_count": 1750,
+        "total_time_seconds": 0.0016164,
+        "cumulative_time_seconds": 0.006258700000000001
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (op_resolve.py:49)",
+        "call_count": 250,
+        "total_time_seconds": 0.0010256,
+        "cumulative_time_seconds": 0.0062173
+      },
+      {
+        "caller": "_run (to_transport_response.py:182)",
+        "callee": "_is_jsonrpc_request (to_transport_response.py:101)",
+        "call_count": 250,
+        "total_time_seconds": 0.0008085000000000001,
+        "cumulative_time_seconds": 0.0061016
+      },
+      {
+        "caller": "__post_init__ (_request.py:261)",
+        "callee": "__init__ (_headers.py:35)",
+        "call_count": 250,
+        "total_time_seconds": 0.0012659000000000001,
+        "cumulative_time_seconds": 0.0060857
+      },
+      {
+        "caller": "_run (collect_in.py:18)",
+        "callee": "_ensure_schema_in (_opview_helpers.py:139)",
+        "call_count": 250,
+        "total_time_seconds": 0.0012776,
+        "cumulative_time_seconds": 0.0060438
+      },
+      {
+        "caller": "__init__ (_event_stream_response.py:44)",
+        "callee": "__init__ (_streaming_response.py:13)",
+        "call_count": 250,
+        "total_time_seconds": 0.0004374,
+        "cumulative_time_seconds": 0.0060399
+      },
+      {
+        "caller": "getattr_static (inspect.py:1841)",
+        "callee": "_check_class (inspect.py:1802)",
+        "call_count": 796,
+        "total_time_seconds": 0.002465,
+        "cumulative_time_seconds": 0.0060324
+      },
+      {
+        "caller": "<built-in method builtins.any> (~:0)",
+        "callee": "<genexpr> (_urlparse.py:212)",
+        "call_count": 7500,
+        "total_time_seconds": 0.003582,
+        "cumulative_time_seconds": 0.0059457
+      },
+      {
+        "caller": "<built-in method builtins.isinstance> (~:0)",
+        "callee": "__instancecheck__ (<frozen abc>:117)",
+        "call_count": 7504,
+        "total_time_seconds": 0.0025922000000000002,
+        "cumulative_time_seconds": 0.005940600000000001
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (masking.py:20)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005123,
+        "cumulative_time_seconds": 0.005884100000000001
+      },
+      {
+        "caller": "__getattr__ (types.py:783)",
+        "callee": "__getattribute__ (types.py:273)",
+        "call_count": 16000,
+        "total_time_seconds": 0.005866400000000001,
+        "cumulative_time_seconds": 0.005866400000000001
+      },
+      {
+        "caller": "<built-in method builtins.hasattr> (~:0)",
+        "callee": "__getattribute__ (types.py:273)",
+        "call_count": 7500,
+        "total_time_seconds": 0.0058123,
+        "cumulative_time_seconds": 0.0058123
+      },
+      {
+        "caller": "quote (_urlparse.py:452)",
+        "callee": "finditer (__init__.py:219)",
+        "call_count": 1250,
+        "total_time_seconds": 0.0010987,
+        "cumulative_time_seconds": 0.005737300000000001
+      },
+      {
+        "caller": "_acquire_via_owner (packed.py:3282)",
+        "callee": "acquire (engine_resolver.py:241)",
+        "call_count": 250,
+        "total_time_seconds": 0.0010452,
+        "cumulative_time_seconds": 0.0056398
+      },
+      {
+        "caller": "_lazy_bag_value (types.py:755)",
+        "callee": "__getattribute__ (types.py:273)",
+        "call_count": 17000,
+        "total_time_seconds": 0.005633,
+        "cumulative_time_seconds": 0.005633
+      },
+      {
+        "caller": "__init__ (_streaming_response.py:13)",
+        "callee": "__init__ (_response.py:52)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007316,
+        "cumulative_time_seconds": 0.005602500000000001
+      },
+      {
+        "caller": "__contains__ (types.py:502)",
+        "callee": "_lazy_value (types.py:437)",
+        "call_count": 4250,
+        "total_time_seconds": 0.0017970000000000002,
+        "cumulative_time_seconds": 0.0055796000000000005
+      },
+      {
+        "caller": "_build_op (_build.py:188)",
+        "callee": "_inject_atoms (atoms.py:288)",
+        "call_count": 1,
+        "total_time_seconds": 0.0001866,
+        "cumulative_time_seconds": 0.0054259
+      },
+      {
+        "caller": "__setattr__ (types.py:878)",
+        "callee": "__getattribute__ (types.py:273)",
+        "call_count": 13500,
+        "total_time_seconds": 0.0052962,
+        "cumulative_time_seconds": 0.0052962
+      },
+      {
+        "caller": "_run (collect_out.py:18)",
+        "callee": "_ensure_schema_out (_opview_helpers.py:167)",
+        "call_count": 250,
+        "total_time_seconds": 0.0007838000000000001,
+        "cumulative_time_seconds": 0.0051711000000000005
+      },
+      {
+        "caller": "_ensure_hot_request (packed.py:782)",
+        "callee": "__init__ (_request.py:197)",
+        "call_count": 250,
+        "total_time_seconds": 0.0003755,
+        "cumulative_time_seconds": 0.0050344000000000005
+      },
+      {
+        "caller": "get (types.py:609)",
+        "callee": "_lazy_value (types.py:533)",
+        "call_count": 3000,
+        "total_time_seconds": 0.0022099000000000003,
+        "cumulative_time_seconds": 0.0048805
+      },
+      {
+        "caller": "<built-in method builtins.isinstance> (~:0)",
+        "callee": "__instancecheck__ (typing.py:1221)",
+        "call_count": 1513,
+        "total_time_seconds": 0.0010358000000000001,
+        "cumulative_time_seconds": 0.004823200000000001
+      },
+      {
+        "caller": "__init__ (_headers.py:35)",
+        "callee": "__setitem__ (_headers.py:78)",
+        "call_count": 1750,
+        "total_time_seconds": 0.0017259,
+        "cumulative_time_seconds": 0.0048224
+      },
+      {
+        "caller": "get (types.py:609)",
+        "callee": "<function _HotTemp.__contains__ at 0x0000029ED6434E00> (~:0)",
+        "call_count": 23000,
+        "total_time_seconds": 0.0047948,
+        "cumulative_time_seconds": 0.0047948
+      },
+      {
+        "caller": "aiter_raw (_models.py:971)",
+        "callee": "aclose (_models.py:999)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006293000000000001,
+        "cumulative_time_seconds": 0.0047548
+      },
+      {
+        "caller": "_encode_sse_event (_event_stream_response.py:12)",
+        "callee": "<method 'get' of 'dict' objects> (~:0)",
+        "call_count": 24000,
+        "total_time_seconds": 0.0047438,
+        "cumulative_time_seconds": 0.0047438
+      },
+      {
+        "caller": "_hot_ctx (types.py:748)",
+        "callee": "<built-in method builtins.isinstance> (~:0)",
+        "call_count": 34000,
+        "total_time_seconds": 0.0047353000000000004,
+        "cumulative_time_seconds": 0.0047353000000000004
+      },
+      {
+        "caller": "_runner (packed.py:3004)",
+        "callee": "_run (readtime_alias.py:18)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006831000000000001,
+        "cumulative_time_seconds": 0.0047171
+      },
+      {
+        "caller": "_inject_atoms (atoms.py:288)",
+        "callee": "_wrap_atom (atoms.py:175)",
+        "call_count": 32,
+        "total_time_seconds": 0.0001876,
+        "cumulative_time_seconds": 0.0046641
+      },
+      {
+        "caller": "__init__ (_request.py:197)",
+        "callee": "_init_from_scope (_request.py:238)",
+        "call_count": 250,
+        "total_time_seconds": 0.0011718,
+        "cumulative_time_seconds": 0.0046224000000000005
+      },
+      {
+        "caller": "<built-in method _sqlite3.connect> (~:0)",
+        "callee": "__fspath__ (pathlib.py:447)",
+        "call_count": 250,
+        "total_time_seconds": 0.004514300000000001,
+        "cumulative_time_seconds": 0.0045741
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "__setattr__ (types.py:878)",
+        "call_count": 1500,
+        "total_time_seconds": 0.0014866,
+        "cumulative_time_seconds": 0.0045055
+      },
+      {
+        "caller": "get (types.py:609)",
+        "callee": "<method 'get' of 'dict' objects> (~:0)",
+        "call_count": 20000,
+        "total_time_seconds": 0.0043911,
+        "cumulative_time_seconds": 0.0043911
+      },
+      {
+        "caller": "__call__ (handler_custom.py:60)",
+        "callee": "_resolve_handler (handler_custom.py:15)",
+        "call_count": 250,
+        "total_time_seconds": 0.0005194,
+        "cumulative_time_seconds": 0.0043614000000000005
+      },
+      {
+        "caller": "_prepare (_models.py:375)",
+        "callee": "__init__ (_models.py:64)",
+        "call_count": 250,
+        "total_time_seconds": 0.0014554000000000001,
+        "cumulative_time_seconds": 0.0043289
+      },
+      {
+        "caller": "acquire (engine_resolver.py:241)",
+        "callee": "resolve_provider (engine_resolver.py:188)",
+        "call_count": 250,
+        "total_time_seconds": 0.0019522,
+        "cumulative_time_seconds": 0.004053500000000001
+      },
+      {
+        "caller": "_sync_transport_response_from_ctx (dump.py:138)",
+        "callee": "<built-in method builtins.getattr> (~:0)",
+        "call_count": 1500,
+        "total_time_seconds": 0.0008018000000000001,
+        "cumulative_time_seconds": 0.0040337
+      },
+      {
+        "caller": "_execute_packed (packed.py:3504)",
+        "callee": "<built-in method builtins.getattr> (~:0)",
+        "call_count": 1500,
+        "total_time_seconds": 0.0010183,
+        "cumulative_time_seconds": 0.0040269
+      },
+      {
+        "caller": "_encode_sse_event (_event_stream_response.py:12)",
+        "callee": "<built-in method builtins.isinstance> (~:0)",
+        "call_count": 24000,
+        "total_time_seconds": 0.0040069,
+        "cumulative_time_seconds": 0.0040069
+      },
+      {
+        "caller": "__init__ (_models.py:1183)",
+        "callee": "__getitem__ (_models.py:212)",
+        "call_count": 1250,
+        "total_time_seconds": 0.0024192000000000003,
+        "cumulative_time_seconds": 0.003991000000000001
+      },
+      {
+        "caller": "ensure (types.py:915)",
+        "callee": "from_mapping (types.py:513)",
+        "call_count": 250,
+        "total_time_seconds": 0.0003238,
+        "cumulative_time_seconds": 0.0038234000000000002
+      },
+      {
+        "caller": "__instancecheck__ (typing.py:1221)",
+        "callee": "__subclasscheck__ (typing.py:1492)",
+        "call_count": 1513,
+        "total_time_seconds": 0.00124,
+        "cumulative_time_seconds": 0.0037874000000000002
+      },
+      {
+        "caller": "extract_cookies (cookiejar.py:1680)",
+        "callee": "make_cookies (cookiejar.py:1599)",
+        "call_count": 250,
+        "total_time_seconds": 0.0006482,
+        "cumulative_time_seconds": 0.0037194000000000003
+      }
+    ],
+    "node_count": 136,
+    "edge_count": 150
+  },
+  "artifact_path": "E:\\swarmauri_github\\tigrbl\\pkgs\\core\\tigrbl_tests\\tests\\perf\\tigrbl_sse_call_graph_250_ops.json",
+  "scenario": "db_backed",
+  "shared_runner": "httpx.ASGITransport"
+}
