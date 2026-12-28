@@ -7,7 +7,7 @@ from time import monotonic
 from typing import Any
 
 
-@dataclass
+@dataclass(eq=False)
 class _Sub:
     lock: RLock
     cv: Condition
